@@ -1710,6 +1710,53 @@
       .review-card.featured { grid-column: span 3; }
       .review-card:nth-child(2) { grid-column: span 3; }
     }
+
+    /* ===== Responsivo mobile (correção 2026-12-11) ===== */
+    html, body { overflow-x: clip; }
+    img, video { max-width: 100%; }
+    @media (max-width: 767px) {
+      section { padding: 4rem 1.1rem; }
+      h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); line-height: 1.12; }
+      h2 { font-size: clamp(1.65rem, 7.4vw, 2.1rem); }
+      header { height: 68px; }
+      header.scrolled { height: 62px; }
+      header .wrap { padding: 0 1rem; gap: 0.6rem; }
+      header img { height: 32px; max-width: 44vw; object-fit: contain; }
+      header .btn-wa.small { padding: 0.55rem 0.8rem; font-size: 0.66rem; white-space: nowrap; }
+      .hero { min-height: auto; padding-top: 7rem; padding-bottom: 3.5rem; }
+      .hero-layout { gap: 2.2rem; }
+      .hero p { font-size: 1rem; margin-bottom: 1.8rem; }
+      .hero-status { font-size: 0.62rem; letter-spacing: 0.1em; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .cta-row .btn-wa, .cta-row .btn-ghost { width: 100%; justify-content: center; text-align: center; }
+      .hero-reel-wrap { max-width: 300px; }
+      .eyebrow { letter-spacing: 0.12em; }
+      .grid2, .quote-grid { gap: 2.2rem; }
+      .photo .tag { left: 1rem; right: 1rem; bottom: 1rem; padding: 1rem 1.1rem; }
+      .stats { gap: 1.2rem; padding: 1.4rem 0; }
+      .stats b { font-size: 2rem; }
+      .cards, .reviews, .steps { gap: 1.1rem; margin-top: 2.4rem; }
+      .card { padding: 1.6rem 1.3rem; }
+      .map { height: 340px; }
+      .map-info-bar { flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem; }
+      .pin-chip { font-size: 0.6rem; padding: 0.25rem 0.5rem; }
+      .review-card { padding: 1.5rem 1.3rem; }
+      .quote-form { padding: 1.6rem 1.2rem; }
+      .field input, .field select, .field textarea { font-size: 16px; }
+      .final { padding: 4.5rem 1.1rem; }
+      .final .btn-wa { width: 100%; justify-content: center; }
+      footer { padding: 3.5rem 1.1rem 2rem; }
+      .foot { gap: 2rem; }
+      .copy { flex-direction: column; gap: 0.6rem; text-align: center; }
+      .float-wa { width: 54px; height: 54px; right: 1rem; bottom: 1rem; }
+      .splash-logo { max-width: 72vw; }
+    }
+    @media (max-width: 420px) {
+      header .btn-wa.small { display: none; }
+      header img { max-width: 58vw; }
+      .hero-reel-wrap { max-width: 270px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
