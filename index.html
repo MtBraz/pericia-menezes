@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perícia Menezes | Vistoria Cautelar e Perícia Automotiva em Brasília</title>
+  <!-- Favicon: símbolo M laranja sobre preto esverdeado (identidade oficial) -->
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0A1211">
+  <meta name="description" content="Autoridade em perícia automotiva e vistorias cautelares. Laudo técnico especializado em Brasília, Goiás e Minas Gerais.">
+
+  <!-- Marca que o JS está ativo: só então os elementos .reveal começam escondidos -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&display=swap" rel="stylesheet">
+
+  <!-- Lenis Smooth Scroll (opcional: o site funciona sem ele) -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
+  <style>
+    :root {
+      /* Identidade visual Perícia Menezes (Behance): só 3 cores oficiais.
+         Creme #FFFBEF · Preto esverdeado #0A1211 · Laranja #FF7121.
+         Os demais tons são derivados dessas três. */
+      --cream: #FFFBEF;
+      --ink: #0A1211;
+      --orange: #FF7121;
+      --bg-void: #0A1211;
+      --bg-surface: #0E1716;
+      --bg-card: #12201E;
+      --gold: #FF7121;
+      --gold-light: #FF9A5C;
+      --gold-glow: rgba(255, 113, 33, 0.16);
+      --text-main: #FFFBEF;
+      --text-muted: #B9B3A6;
+      --border-subtle: rgba(255, 251, 239, 0.09);
+      --border-gold: rgba(255, 113, 33, 0.38);
+      --wa-green: #1faa55;
+      --font-display: 'Sora', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-logo: 'Michroma', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Abertura de marca: símbolo revelado, nome, linha. ~1,1s e sai
+       como cortina para cima. Sem barra de progresso, sem montagem. */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      background: #0A1211;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.75s;
+      animation: splash-failsafe 0.6s ease 2.2s forwards;
+    }
+
+    .splash.hide {
+      transform: translateY(-100%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes splash-failsafe {
+      to { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+
+    .splash-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.6rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .splash-logo {
+      height: 72px;
+      width: auto;
+      max-width: 78vw;
+      object-fit: contain;
+      clip-path: inset(100% 0 0 0);
+      animation: splash-logo-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+
+    @keyframes splash-logo-in {
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    .splash-pct {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-indent: 0.25em;
+      color: var(--orange);
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+      animation: splash-sub-in 0.5s ease 0.3s forwards;
+    }
+
+    .splash-line {
+      width: 120px;
+      height: 1px;
+      background: var(--orange);
+      transform: scaleX(0);
+      animation: splash-line-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+    }
+
+    @keyframes splash-line-in {
+      to { transform: scaleX(1); }
+    }
+
+    .splash-sub {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0;
+      animation: splash-sub-in 0.6s ease 0.75s forwards;
+    }
+
+    @keyframes splash-sub-in {
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash { display: none; }
+    }
+
+    /* Grain / Ruído Cinematográfico sutil */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Cursor */
+    @media (pointer: fine) {
+      html.has-cursor body,
+      html.has-cursor a,
+      html.has-cursor button,
+      html.has-cursor summary {
+        cursor: none !important;
+      }
+    }
+
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      opacity: 0;
+      will-change: transform;
+      transition: opacity 0.25s;
+    }
+
+    body.cursor-visible .cursor-dot,
+    body.cursor-visible .cursor-reticle {
+      opacity: 1;
+    }
+
+    .cursor-reticle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 113, 33, 0.55);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      will-change: transform;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.25s, border-color 0.3s, background-color 0.3s;
+    }
+
+    .cursor-reticle::before,
+    .cursor-reticle::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 113, 33, 0.45);
+      transition: opacity 0.2s;
+    }
+
+    .cursor-reticle::before {
+      width: 6px;
+      height: 1px;
+      left: -3px;
+      box-shadow: 38px 0 0 rgba(255, 113, 33, 0.45);
+    }
+
+    .cursor-reticle::after {
+      width: 1px;
+      height: 6px;
+      top: -3px;
+      box-shadow: 0 38px rgba(255, 113, 33, 0.45);
+    }
+
+    .cursor-label {
+      font-family: var(--font-mono);
+      font-size: 5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.25s, transform 0.25s;
+      text-transform: uppercase;
+    }
+
+    body.cursor-hover .cursor-reticle {
+      border-color: var(--gold);
+      background: rgba(255, 113, 33, 0.08);
+    }
+
+    body.cursor-hover .cursor-dot {
+      opacity: 0;
+    }
+
+    body.cursor-inspect .cursor-reticle {
+      border-color: var(--gold);
+      background: rgba(10, 18, 17, 0.85);
+      backdrop-filter: blur(4px);
+    }
+
+    body.cursor-inspect .cursor-reticle::before,
+    body.cursor-inspect .cursor-reticle::after,
+    body.cursor-inspect .cursor-dot {
+      opacity: 0;
+    }
+
+    body.cursor-inspect .cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (pointer: coarse) {
+      .cursor-dot, .cursor-reticle {
+        display: none !important;
+      }
+    }
+
+    /* Barra de Progresso de Leitura */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      z-index: 1001;
+    }
+
+    /* Tipografia e Helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: #0a0a0a;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .primary {
+      color: var(--gold);
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-logo);
+      letter-spacing: 0.18em;
+      font-size: 0.66rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    section {
+      padding: 6.5rem 1.25rem;
+      position: relative;
+    }
+
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      font-weight: 800;
+      margin-bottom: 1.4rem;
+    }
+
+    /* Animações de Entrada (Scroll Reveal) */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      filter: blur(6px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .js .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* Header Glassmorphism */
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: 82px;
+      background: rgba(10, 18, 17, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: height 0.3s, background 0.3s;
+    }
+
+    header.scrolled {
+      height: 70px;
+      background: rgba(10, 18, 17, 0.9);
+    }
+
+    header .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0 1.25rem;
+    }
+
+    header img {
+      height: 40px;
+      transition: transform 0.3s;
+    }
+
+    nav.desk {
+      display: none;
+      gap: 2.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      font-weight: 500;
+    }
+
+    nav.desk a {
+      color: var(--text-muted);
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s;
+    }
+
+    nav.desk a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1.5px;
+      background: var(--gold);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    nav.desk a:hover,
+    nav.desk a.active {
+      color: var(--text-main);
+    }
+
+    nav.desk a:hover::after,
+    nav.desk a.active::after {
+      width: 100%;
+    }
+
+    /* Botões */
+    .magnetic {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .magnetic.is-tracking {
+      transition: none;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background: var(--orange);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      padding: 1.05rem 1.75rem;
+      border-radius: 0.5rem;
+      position: relative;
+      overflow: hidden;
+      min-height: 52px;
+      background: var(--orange);
+      color: var(--ink);
+      box-shadow: none;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, filter 0.3s;
+      will-change: transform;
+    }
+
+    .btn-wa:active,
+    .btn-ghost:active,
+    .sound-toggle:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    .btn-wa .arr {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-wa:hover {
+      background: #FF8438;
+    }
+
+    .btn-wa:hover .arr {
+      transform: translateX(4px);
+    }
+
+    /* CTA discreto dos cards de serviço: texto + seta, sem caixa */
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.4rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border-bottom: 1px solid rgba(255, 113, 33, 0.35);
+      padding-bottom: 0.35rem;
+      transition: border-color 0.3s, gap 0.3s;
+    }
+
+    .btn-link:hover {
+      border-color: var(--orange);
+      gap: 0.8rem;
+    }
+
+    .btn-wa.small {
+      padding: 0.7rem 1.2rem;
+      font-size: 0.72rem;
+      margin-top: 1.4rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      padding: 1.05rem 1.75rem;
+      border-radius: 0.5rem;
+      min-height: 52px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.3s, background 0.3s, transform 0.3s, box-shadow 0.3s;
+      will-change: transform;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(255, 113, 33, 0.08);
+      transform: translateY(-2px);
+    }
+
+    #menuBtn {
+      background: none;
+      border: 0;
+      color: var(--text-main);
+    }
+
+    #mobileMenu {
+      display: none;
+      background: rgba(10, 18, 17, 0.97);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.25rem 1.25rem 1.8rem;
+      flex-direction: column;
+      gap: 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+    }
+
+    #mobileMenu.open {
+      display: flex;
+    }
+
+    /* HERO CINEMATOGRÁFICO + SHORT INTEGRADO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 8.5rem;
+      padding-bottom: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 38%, rgba(255, 113, 33, 0.20), transparent 52%),
+        linear-gradient(90deg, #0A1211 28%, rgba(10, 18, 17, 0.84) 62%, rgba(10, 18, 17, 0.45)),
+        linear-gradient(0deg, #0A1211 0%, transparent 25%),
+        url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNVLFb_iRl1qsKY3inVpFd76boNplwA1UXGugb0ZNJcIZOuuJ4payoCmnHQ__nJywzptHGFSw-k9ZcnYam3epD-ZAi3FEKbiQA3nGRhn_ojoLmPQPY8XWvQJxWwSQL4LTobVgfoOsQsbDmjfiIZdjJ8p5sggMRtLeeFoZimYFZc2hUaTZQy-HLH4ROg1MolHocLIqbwCfqfxI1yjU-jzNsfrr0HrPU-LrBCdTAlmNEz3sPYvojRkYP-kmJhEDjTkjygPZDXeWm9G8") center/cover no-repeat;
+      transform: scale(1.06);
+      animation: heroZoom 18s ease-out forwards;
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 75%);
+      pointer-events: none;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to { transform: scale(1.0); }
+    }
+
+    .hero .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-layout {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 113, 33, 0.08);
+      border: 1px solid var(--border-gold);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.6rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5.2vw, 4.3rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+      color: #c8c4bb;
+      max-width: 40rem;
+      margin-bottom: 2.3rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Quadro do vídeo do Lucas na Hero */
+    .hero-reel-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .hero-reel-card {
+      position: relative;
+      border-radius: 1.15rem;
+      padding: 8px;
+      background: linear-gradient(155deg, rgba(255, 113, 33, 0.45), rgba(255, 255, 255, 0.05));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Mini player: com o som ativado, o vídeo acompanha a rolagem
+       num card flutuante no canto inferior esquerdo, sem pausar. */
+    .hero-reel-card.mini {
+      position: fixed;
+      left: 1rem;
+      bottom: 1rem;
+      width: 172px;
+      z-index: 95;
+      animation: mini-in 0.35s ease both;
+    }
+
+    .hero-reel-card.mini .hero-reel-tag {
+      display: none;
+    }
+
+    .hero-reel-card.mini .hero-reel-bar {
+      justify-content: space-between;
+    }
+
+    .mini-close {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(10, 18, 17, 0.6);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .hero-reel-card.mini .mini-close {
+      display: inline-flex;
+    }
+
+    @keyframes mini-in {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 560px) {
+      .hero-reel-card.mini {
+        width: 132px;
+        left: 0.75rem;
+        bottom: 0.75rem;
+      }
+    }
+
+    .hero-reel-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      background: #070D0C;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-reel-frame iframe,
+    .hero-reel-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      object-fit: cover;
+      background: #070D0C;
+    }
+
+    .hero-reel-frame video {
+      cursor: pointer;
+    }
+
+    .hero-reel-bar {
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0 0.25rem;
+    }
+
+    .hero-reel-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 113, 33, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.7rem;
+      border-radius: 0.45rem;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .sound-toggle:hover {
+      background: rgba(255, 113, 33, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .sound-toggle .material-symbols-outlined {
+      font-size: 1rem;
+    }
+
+    /* Faixa Marquee Técnica */
+    .telemetry-marquee {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.15rem 0;
+      overflow: hidden;
+      display: flex;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      white-space: nowrap;
+      animation: marqueeScroll 32s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .marquee-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .marquee-track span::after {
+      content: "◆";
+      color: var(--gold);
+      font-size: 0.6rem;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Seção Quem Somos */
+    .alt {
+      background: var(--bg-surface);
+    }
+
+    .grid2 {
+      display: grid;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .photo {
+      position: relative;
+      border-radius: 1rem;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(255, 113, 33, 0.25), rgba(255, 255, 255, 0.03));
+    }
+
+    .photo > img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo:hover > img {
+      transform: scale(1.02);
+    }
+
+    .photo::before,
+    .photo::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .photo::before {
+      top: -4px;
+      left: -4px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .photo::after {
+      bottom: -4px;
+      right: -4px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .photo .tag {
+      position: absolute;
+      left: 1.6rem;
+      right: 1.6rem;
+      bottom: 1.6rem;
+      background: rgba(10, 18, 17, 0.84);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gold);
+      padding: 1.35rem 1.5rem;
+      border-radius: 0.7rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.8rem 0;
+      margin: 2.2rem 0;
+    }
+
+    .stats b {
+      display: block;
+      font-size: clamp(2.2rem, 3.5vw, 2.9rem);
+      font-weight: 800;
+      color: var(--gold);
+      font-family: var(--font-display);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stats span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Bento Grid Interativo com Spotlight */
+    .center {
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      gap: 1.6rem;
+      margin-top: 3.8rem;
+    }
+
+    .card {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px circle at var(--mouse-x) var(--mouse-y), rgba(255, 113, 33, 0.14), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card.highlight {
+      border-color: var(--border-gold);
+      background: linear-gradient(180deg, rgba(255, 113, 33, 0.08) 0%, var(--bg-card) 45%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+
+    .card .icon {
+      font-size: 2.2rem;
+      color: var(--gold);
+      background: rgba(255, 113, 33, 0.1);
+      padding: 0.65rem;
+      border-radius: 0.65rem;
+      border: 1px solid rgba(255, 113, 33, 0.22);
+    }
+
+    .card h3 {
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 113, 33, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 0.25rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    /* Timeline Caminho da Segurança */
+    .steps {
+      display: grid;
+      gap: 2.2rem;
+      margin-top: 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .step {
+      position: relative;
+      z-index: 2;
+      padding: 1.5rem 1rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid transparent;
+      transition: border-color 0.35s, background 0.35s, transform 0.35s;
+    }
+
+    .step:hover {
+      border-color: var(--border-gold);
+      background: rgba(255, 113, 33, 0.04);
+      transform: translateY(-4px);
+    }
+
+    .num {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 1.3rem;
+      background: var(--bg-void);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.25rem;
+      box-shadow: 0 0 24px rgba(255, 113, 33, 0.14);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .step:hover .num {
+      background: var(--gold);
+      color: var(--bg-void);
+    }
+
+    .step h4 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .step p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Onde Estamos + Mapa Radar com Pins Alinhados */
+    .map {
+      height: 440px;
+      border-radius: 1rem;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border-gold);
+      background: #0C1514;
+    }
+
+    .map-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .map:hover .map-canvas {
+      transform: scale(1.03);
+    }
+
+    .map-canvas > img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0.62;
+      filter: grayscale(1) contrast(1.3);
+      display: block;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .pin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(10, 18, 17, 0.92);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s, border-color 0.25s, color 0.25s, background 0.25s;
+    }
+
+    .map-pin:hover .pin-chip,
+    .map-pin.active .pin-chip {
+      transform: translateY(-2px) scale(1.05);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      background: rgba(255, 113, 33, 0.2);
+    }
+
+    .map-pin.sede .pin-chip {
+      background: rgba(255, 113, 33, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .pin-dot-wrap {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .pin-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      animation: pinPulse 2.2s infinite;
+    }
+
+    .map-pin.sede .pin-ring {
+      inset: -6px;
+      border-color: var(--gold-light);
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(0.7); opacity: 0.95; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .pin-go {
+      top: 56%;
+      left: 51%;
+    }
+
+    .pin-df {
+      top: 52.5%;
+      left: 56.5%;
+    }
+
+    .pin-mg {
+      top: 63.5%;
+      left: 61.5%;
+    }
+
+    .map-info-bar {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      z-index: 5;
+      background: rgba(10, 18, 17, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      padding: 0.65rem 1rem;
+      border-radius: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .map-info-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .place {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      margin: 1rem 0;
+      padding: 0.85rem 1.1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.65rem;
+      font-weight: 500;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .place:hover {
+      border-color: var(--border-gold);
+      transform: translateX(3px);
+    }
+
+    .place .material-symbols-outlined {
+      color: var(--gold);
+    }
+
+    /* Depoimentos em texto: legível, acessível e indexável (sem print) */
+    .reviews {
+      display: grid;
+      gap: 1.6rem;
+      margin-top: 3.5rem;
+      align-items: stretch;
+    }
+
+    .review-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 2rem;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+    }
+
+    .review-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), transparent 70%);
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-gold);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 0.15rem;
+      color: var(--orange);
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+    }
+
+    .review-text {
+      color: var(--text-main);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .review-card.featured .review-text {
+      font-size: 1.18rem;
+      font-weight: 500;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.2rem;
+    }
+
+    .review-avatar {
+      width: 46px;
+      height: 46px;
+      flex: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--orange);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .review-avatar.photo {
+      font-size: 0;
+      background-color: var(--bg-deep);
+      background-repeat: no-repeat;
+      border: 2px solid rgba(255, 113, 33, 0.55);
+    }
+
+    .review-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .review-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .review-quote {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.4rem;
+      font-family: var(--font-logo);
+      font-size: 2rem;
+      color: rgba(255, 113, 33, 0.28);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* Formulário de orçamento -> WhatsApp */
+    .quote-grid {
+      display: grid;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .quote-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 2rem;
+      display: grid;
+      gap: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-form::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), transparent 70%);
+    }
+
+    .field-row {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 52px;
+      background: rgba(10, 18, 17, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.6rem;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      padding: 0.85rem 1rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      appearance: none;
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .field select {
+      background-image: linear-gradient(45deg, transparent 50%, var(--orange) 50%),
+                        linear-gradient(135deg, var(--orange) 50%, transparent 50%);
+      background-position: calc(100% - 22px) 55%, calc(100% - 16px) 55%;
+      background-size: 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 2.6rem;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(185, 179, 166, 0.55);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 113, 33, 0.18);
+    }
+
+    .quote-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .quote-points {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .quote-points li {
+      list-style: none;
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      color: var(--text-muted);
+    }
+
+    .quote-points .material-symbols-outlined {
+      color: var(--orange);
+      flex: none;
+    }
+
+    /* Final CTA */
+    .final {
+      text-align: center;
+      background:
+        linear-gradient(115deg, transparent 62%, rgba(10, 18, 17, 0.10) 62%, rgba(10, 18, 17, 0.10) 72%, transparent 72%),
+        var(--orange);
+      color: var(--ink);
+      border-top: 0;
+    }
+
+    .final .primary {
+      color: var(--cream);
+    }
+
+    .final .btn-wa {
+      background: var(--ink);
+      color: var(--cream);
+      box-shadow: 0 16px 36px -10px rgba(10, 18, 17, 0.55);
+    }
+
+    .final h2 {
+      font-size: clamp(2.6rem, 6.8vw, 5.2rem);
+      text-transform: uppercase;
+    }
+
+    .final p {
+      color: rgba(10, 18, 17, 0.82);
+      font-weight: 500;
+      font-size: 1.15rem;
+      max-width: 44rem;
+      margin: 0 auto 2.6rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #070D0C;
+      border-top: 1px solid var(--border-subtle);
+      padding: 5rem 1.25rem 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    footer img {
+      height: 48px;
+      margin-bottom: 1.4rem;
+    }
+
+    .foot {
+      display: grid;
+      gap: 3rem;
+    }
+
+    .foot h5 {
+      color: var(--gold);
+      font-family: var(--font-mono);
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .foot ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .foot ul a:hover {
+      color: var(--gold);
+    }
+
+    .copy {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      isolation: isolate;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      z-index: 90;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #25c05f, var(--wa-green) 55%, #178a45);
+      box-shadow: 0 12px 30px rgba(31, 170, 85, 0.45), inset 0 1px 0 rgba(255,255,255,0.28);
+      transition: transform 0.3s;
+    }
+
+    .float-wa::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(31, 170, 85, 0.55);
+      animation: waPulse 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes waPulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      70%, 100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .float-wa:hover {
+      transform: scale(1.08);
+    }
+
+    .float-wa svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    /* Acessibilidade: respeita quem prefere menos movimento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+      .marquee-track {
+        animation: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      section { padding: 8rem 4rem; }
+      header .wrap { padding: 0 4rem; }
+      nav.desk { display: flex; }
+      #menuBtn { display: none; }
+      .grid2 { grid-template-columns: 1fr 1fr; gap: 5rem; }
+      .quote-grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
+      .field-row { grid-template-columns: 1fr 1fr; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: repeat(5, 1fr); }
+      .steps::before {
+        content: "";
+        position: absolute;
+        top: 48px;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+        z-index: 1;
+      }
+      .reviews { grid-template-columns: repeat(2, 1fr); }
+      .review-card.featured { grid-column: span 2; }
+      .foot { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-layout {
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 3.5rem;
+      }
+      .hero-reel-wrap {
+        max-width: 350px;
+        margin: 0 0 0 auto;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .reviews { grid-template-columns: repeat(6, 1fr); }
+      .review-card { grid-column: span 2; }
+      .review-card.featured { grid-column: span 3; }
+      .review-card:nth-child(2) { grid-column: span 3; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Abertura de marca -->
+  <div class="splash" id="splashScreen" aria-hidden="true">
+    <div class="splash-inner">
+      <img class="splash-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-nWGLsXQ8OMdX3CMaaGaG0Tw_L2qaVrpQy947iHuSd_zKM1S9efG_0bBxxqFTE_10tMpsVvjhxWkrF2ODdseQABpbCXwFNhSJG3ifuWyDCk4LX2-oZspjVUOS5aWhv10jUlgB1zZlqdlmxLQF2TmLFDpKiHRLQrS8MCVJtRwuRneAXBGJdit3xGVkCBR_pOL1jyS6Pl8HVgIvx0Mm0FrpneDZr1NiJ8uY_2vOBrqaO3F8EXsg9ZPOL20JaVrIwm5o4VYVzgJDr84" alt="">
+      <div class="splash-line"></div>
+      <div class="splash-pct" id="splashPct">0%</div>
+      <div class="splash-sub">Vistoria cautelar · Perícia automotiva</div>
+    </div>
+  </div>
+
+  <!-- Cursor Técnico de Inspeção -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-reticle" id="cursorReticle">
+    <span class="cursor-label" id="cursorLabel">VER</span>
+  </div>
+
+  <!-- Barra de Progresso -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header id="mainHeader">
+    <div class="wrap">
+      <a href="#inicio" class="magnetic">
+        <img alt="Perícia Menezes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-nWGLsXQ8OMdX3CMaaGaG0Tw_L2qaVrpQy947iHuSd_zKM1S9efG_0bBxxqFTE_10tMpsVvjhxWkrF2ODdseQABpbCXwFNhSJG3ifuWyDCk4LX2-oZspjVUOS5aWhv10jUlgB1zZlqdlmxLQF2TmLFDpKiHRLQrS8MCVJtRwuRneAXBGJdit3xGVkCBR_pOL1jyS6Pl8HVgIvx0Mm0FrpneDZr1NiJ8uY_2vOBrqaO3F8EXsg9ZPOL20JaVrIwm5o4VYVzgJDr84">
+      </a>
+      <nav class="desk">
+        <a href="#inicio" class="active">INÍCIO</a>
+        <a href="#quem-somos">QUEM SOMOS</a>
+        <a href="#servicos">SERVIÇOS</a>
+        <a href="#caminho-da-seguranca">DIFERENCIAIS</a>
+        <a href="#avaliacoes">AVALIAÇÕES</a>
+        <a href="#orcamento">ORÇAMENTO</a>
+        <a target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20uma%20vistoria.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">CONTATO</a>
+      </nav>
+      <div style="display:flex;gap:.8rem;align-items:center">
+        <a class="btn-wa small magnetic" style="margin:0" href="#orcamento">Solicitar orçamento</a>
+        <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+          <span class="material-symbols-outlined" style="font-size:2rem">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu">
+      <a href="#inicio">INÍCIO</a>
+      <a href="#quem-somos">QUEM SOMOS</a>
+      <a href="#servicos">SERVIÇOS</a>
+      <a href="#caminho-da-seguranca">COMO FUNCIONA</a>
+      <a href="#avaliacoes">AVALIAÇÕES</a>
+      <a href="#orcamento">ORÇAMENTO</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg"></div>
+      <div class="hero-grid-overlay"></div>
+      <div class="wrap">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="hero-status reveal">
+              <span class="pulse-dot"></span>
+              <span>Brasília • Goiás • Minas Gerais</span>
+            </div>
+            <span class="eyebrow reveal delay-1">Autoridade em perícia automotiva</span>
+            <h1 class="reveal delay-1">Laudo Técnico Especializado para quem não abre mão da <span class="primary">Precisão.</span></h1>
+            <p class="reveal delay-2">Antes de fechar negócio, descubra se o carro tem histórico de leilão ou sinistro, dano estrutural, quilometragem adulterada ou problema mecânico escondido.</p>
+            <div class="cta-row reveal delay-3">
+              <a class="btn-wa magnetic" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Estou%20avaliando%20a%20compra%20de%20um%20ve%C3%ADculo%20e%20quero%20uma%20vistoria%20antes%20de%20fechar%20neg%C3%B3cio.%20O%20carro%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Solicitar vistoria <span class="arr">→</span></a>
+              <a class="btn-ghost magnetic" href="#caminho-da-seguranca">Como funciona</a>
+            </div>
+          </div>
+
+          <!-- Vídeo local do Lucas na Hero: toca sozinho ao abrir (mudo, com legenda
+               queimada no vídeo). Som só após clique — regra de autoplay dos navegadores.
+               Arquivo otimizado p/ web: 720x1280, ~4,6 MB, vinheta final cortada p/ o loop. -->
+          <div class="hero-reel-wrap reveal delay-2" data-cursor="VÍDEO">
+            <div class="hero-reel-card">
+              <div class="hero-reel-frame">
+                <video
+                  id="heroVideo"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  poster="lucas-menezes-poster.jpg"
+                  aria-label="Vídeo de Lucas Menezes, engenheiro mecânico e perito veicular, falando sobre proteger o investimento na compra de um carro. Clique para pausar ou continuar.">
+                  <source src="lucas-menezes-hero.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="hero-reel-bar">
+                <span class="hero-reel-tag"><span class="pulse-dot"></span> Lucas Menezes</span>
+                <button type="button" class="mini-close" id="heroMiniClose" aria-label="Fechar mini player e parar o vídeo">
+                  <span class="material-symbols-outlined">close</span>
+                </button>
+                <button type="button" class="sound-toggle" id="heroSoundBtn" aria-label="Ativar ou mutar som do vídeo">
+                  <span class="material-symbols-outlined" id="heroSoundIcon">volume_off</span>
+                  <span id="heroSoundText">Ativar som</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA TELEMETRIA / MARQUEE -->
+    <div class="telemetry-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Integridade Estrutural &amp; Chassi</span>
+        <span>Varredura Eletrônica via Scanner</span>
+        <span>Autenticidade de Odômetro (KM)</span>
+        <span>Histórico de Leilão &amp; Sinistro</span>
+        <span>Conformidade NR-12</span>
+        <span>Classificação de Monta CONTRAN</span>
+        <span>Laudo Técnico Digital</span>
+        <span>Integridade Estrutural &amp; Chassi</span>
+        <span>Varredura Eletrônica via Scanner</span>
+        <span>Autenticidade de Odômetro (KM)</span>
+        <span>Histórico de Leilão &amp; Sinistro</span>
+        <span>Conformidade NR-12</span>
+        <span>Classificação de Monta CONTRAN</span>
+        <span>Laudo Técnico Digital</span>
+      </div>
+    </div>
+
+    <!-- QUEM SOMOS -->
+    <section class="alt" id="quem-somos">
+      <div class="wrap grid2">
+        <div class="photo reveal" data-cursor="PERITO">
+          <img loading="lazy" alt="Lucas Menezes, perito judicial e especialista automotivo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFvAbzSumQ1Pdgz4ISyquf69yuk8YbXILM88sCRUl3QZZ7u7YNn7g3hAulNDrczUZhjltR6fhwNeAQ0Dao3Q3RHyTfQ40V2nlw9gNnTNOfedqDc5qn5DBkkZkiFJEpfT_nXaoCtEN3D8IK4dIFRxADmsTfIZyQpWPYzX09p-Unpt-HEugE2Muv6ydbUNdZBP5-l_Ikns-zz5HtaYcpb4oRU9u_bAEs_3_JjalAi5rgW8jw4kbEv7FIj2zvEZxhfk3H2aAho38UPmc">
+          <div class="tag">
+            <h3 class="primary" style="font-size:1.55rem">Lucas Menezes</h3>
+            <span class="eyebrow muted" style="margin:.35rem 0 0">Perito Judicial &amp; Especialista Automotivo</span>
+          </div>
+        </div>
+        <div class="reveal delay-1">
+          <span class="eyebrow">Nossa história</span>
+          <h2>Excelência que nasce do <span class="primary">Conhecimento Técnico.</span></h2>
+          <p class="muted" style="font-size:1.12rem">A Perícia Menezes nasceu da necessidade de elevar o padrão do mercado de vistorias automotivas. Com uma equipe formada por engenheiros e peritos certificados, entregamos um laudo técnico digital, com os dados que você precisa para decidir sem achismo.</p>
+          <div class="stats">
+            <div>
+              <b class="counter" data-target="4000" data-prefix="+">+4.000</b>
+              <span>Veículos analisados</span>
+            </div>
+            <div>
+              <b class="counter" data-target="98" data-suffix="%">98%</b>
+              <span>Satisfação dos clientes</span>
+            </div>
+          </div>
+          <a class="btn-wa magnetic" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20uma%20vistoria.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Agendar minha vistoria <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS (BENTO SPOTLIGHT) -->
+    <section id="servicos">
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">Soluções especializadas</span>
+          <h2>Nossa Expertise em <span class="primary">Serviços.</span></h2>
+        </div>
+        <div class="cards" id="bentoGrid">
+          <article class="card highlight reveal" data-cursor="ORÇAR">
+            <div>
+              <div class="card-top">
+                <span class="material-symbols-outlined icon">verified_user</span>
+                <span class="card-code">SPEC // 01</span>
+              </div>
+              <span class="badge">Comece por aqui</span>
+              <h3>Vistoria Cautelar</h3>
+              <p><strong>Foco:</strong> Procedência e Estrutura.</p>
+              <p><strong>Análise:</strong> Verificação de histórico de leilão, sinistros, restrições judiciais e integridade dos pontos estruturais do chassi.</p>
+              <p><strong>Diferencial:</strong> Protege seu investimento garantindo que o veículo tenha boa aceitação no mercado e em companhias de seguro.</p>
+            </div>
+            <a class="btn-link" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20Vistoria%20Cautelar.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Solicitar este serviço <span>→</span></a>
+          </article>
+
+          <article class="card reveal delay-1" data-cursor="ORÇAR">
+            <div>
+              <div class="card-top">
+                <span class="material-symbols-outlined icon">engineering</span>
+                <span class="card-code">SPEC // 02</span>
+              </div>
+              <h3>Vistoria Mecânica</h3>
+              <p><strong>Foco:</strong> Funcionamento e Segurança.</p>
+              <p><strong>Análise:</strong> Diagnóstico completo do conjunto motriz (motor e câmbio), sistemas de suspensão, freios e varredura eletrônica via scanner.</p>
+              <p><strong>Diferencial:</strong> Transparência total sobre o estado de conservação atual, evitando gastos inesperados com manutenções corretivas.</p>
+            </div>
+            <a class="btn-link" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20Vistoria%20Mec%C3%A2nica.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Solicitar este serviço <span>→</span></a>
+          </article>
+
+          <article class="card reveal delay-2" data-cursor="ORÇAR">
+            <div>
+              <div class="card-top">
+                <span class="material-symbols-outlined icon">person_search</span>
+                <span class="card-code">SPEC // 03</span>
+              </div>
+              <h3>Perícia Personalizada</h3>
+              <p><strong>Foco:</strong> Investigação de Alta Precisão.</p>
+              <p><strong>Análise:</strong> Realizada sob demanda para casos específicos, como análise de acidentes, deformações estruturais, originalidade de componentes e reconstrução da sequência de fatos.</p>
+              <p><strong>Diferencial:</strong> Um serviço exclusivo que vai além do padrão, entregando um laudo técnico detalhado, com conclusão fundamentada nos dados coletados.</p>
+            </div>
+            <a class="btn-link" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20Per%C3%ADcia%20Personalizada.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Solicitar este serviço <span>→</span></a>
+          </article>
+
+          <article class="card reveal" data-cursor="ORÇAR">
+            <div>
+              <div class="card-top">
+                <span class="material-symbols-outlined icon">speed</span>
+                <span class="card-code">SPEC // 04</span>
+              </div>
+              <h3>Análise de Quilometragem (KM)</h3>
+              <p><strong>Foco:</strong> Autenticidade do Odômetro.</p>
+              <p><strong>Análise:</strong> Cruzamento de dados entre os diversos módulos eletrônicos do veículo e avaliação técnica do desgaste de componentes internos.</p>
+              <p><strong>Diferencial:</strong> Identifica possíveis manipulações de quilometragem, garantindo que você pague o preço justo pelo uso real do automóvel.</p>
+            </div>
+            <a class="btn-link" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20An%C3%A1lise%20de%20Quilometragem%20%28KM%29.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Solicitar este serviço <span>→</span></a>
+          </article>
+
+          <article class="card reveal delay-1" data-cursor="ORÇAR">
+            <div>
+              <div class="card-top">
+                <span class="material-symbols-outlined icon">construction</span>
+                <span class="card-code">SPEC // 05</span>
+              </div>
+              <span class="eyebrow muted" style="margin-bottom:.6rem">Análise de Segurança e Operação</span>
+              <h3>Inspeção de Máquinas e Equipamentos</h3>
+              <p><strong>Foco:</strong> Conformidade com a NR 12 e Integridade Mecânica.</p>
+              <p><strong>Análise:</strong> Verificação minuciosa de sistemas hidráulicos, elétricos e estruturais. Teste funcional de dispositivos de segurança, sensores e botões de emergência para garantir a proteção do operador.</p>
+              <p><strong>Diferencial:</strong> Identifica falhas e desgastes prematuros, prevenindo acidentes de trabalho e paradas inesperadas que elevam o custo operacional.</p>
+            </div>
+            <a class="btn-link" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20Inspe%C3%A7%C3%A3o%20de%20M%C3%A1quinas%20e%20Equipamentos.%20O%20equipamento%20%C3%A9%20%5Btipo/modelo%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Solicitar este serviço <span>→</span></a>
+          </article>
+
+          <article class="card reveal delay-2" data-cursor="ORÇAR">
+            <div>
+              <div class="card-top">
+                <span class="material-symbols-outlined icon">fact_check</span>
+                <span class="card-code">SPEC // 06</span>
+              </div>
+              <span class="eyebrow muted" style="margin-bottom:.6rem">Classificação Técnica de Dano (Monta)</span>
+              <h3>Classificação de Monta (Veículos e Maquinário)</h3>
+              <p><strong>Foco:</strong> Enquadramento do Sinistro (Pequena, Média ou Grande Monta).</p>
+              <p><strong>Análise:</strong> Avaliação técnica dos danos estruturais através de cruzamento de dados com a tabela de pontuação oficial (Resolução CONTRAN). Diagnóstico da viabilidade de recuperação versus perda total.</p>
+              <p><strong>Diferencial:</strong> Oferece segurança jurídica e técnica para o proprietário, garantindo que o veículo ou equipamento seja classificado de forma justa para fins de documentação e seguro.</p>
+            </div>
+            <a class="btn-link" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20Classifica%C3%A7%C3%A3o%20de%20Monta%20%28Ve%C3%ADculos%20e%20Maquin%C3%A1rio%29.%20O%20bem%20%C3%A9%20%5Bve%C3%ADculo%20ou%20m%C3%A1quina%2C%20modelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Solicitar este serviço <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMINHO DA SEGURANÇA -->
+    <section class="alt" id="caminho-da-seguranca">
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">Protocolo de atendimento</span>
+          <h2>O Caminho da <span class="primary">Segurança.</span></h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="num">01</div>
+            <h4>AGENDAMENTO</h4>
+            <p>Você informa veículo, cidade e serviço pelo WhatsApp.</p>
+          </div>
+          <div class="step reveal delay-1">
+            <div class="num">02</div>
+            <h4>VISTORIA TÉCNICA</h4>
+            <p>Inspeção de estrutura, histórico e mecânica, conforme o serviço.</p>
+          </div>
+          <div class="step reveal delay-1">
+            <div class="num">03</div>
+            <h4>ANÁLISE DE DADOS</h4>
+            <p>Cruzamento de histórico e diagnósticos.</p>
+          </div>
+          <div class="step reveal delay-2">
+            <div class="num">04</div>
+            <h4>EMISSÃO DE LAUDO</h4>
+            <p>Documento técnico digital detalhado.</p>
+          </div>
+          <div class="step reveal delay-2">
+            <div class="num">05</div>
+            <h4>DECISÃO COM DADOS</h4>
+            <p>Você compra, negocia ou desiste sabendo o que encontrou.</p>
+          </div>
+        </div>
+        <div class="center reveal" style="margin-top:3.8rem">
+          <a class="btn-wa magnetic" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20uma%20vistoria.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Falar com o perito <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONDE ESTAMOS -->
+    <section id="onde-estamos">
+      <div class="wrap grid2">
+        <div class="reveal">
+          <span class="eyebrow">Onde estamos</span>
+          <h2>Presença Estratégica em <span class="primary">Brasília, GO e MG.</span></h2>
+          <p class="muted" style="font-size:1.12rem;margin-bottom:1.6rem">Nossa sede em Brasília-DF serve como hub tecnológico para atendimentos rápidos e precisos. Também atendemos cidades de Goiás e Minas Gerais conforme a agenda — confirme a disponibilidade da sua região pelo WhatsApp.</p>
+          <div class="place" data-pin-target="pin-df"><span class="material-symbols-outlined">location_on</span>Brasília - DF (Sede)</div>
+          <div class="place" data-pin-target="pin-go"><span class="material-symbols-outlined">expand_circle_right</span>Goiás (confirmar disponibilidade)</div>
+          <div class="place" data-pin-target="pin-mg"><span class="material-symbols-outlined">expand_circle_right</span>Minas Gerais (confirmar disponibilidade)</div>
+          <a class="btn-wa magnetic" style="margin-top:1.6rem" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20uma%20vistoria.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Consultar disponibilidade da minha cidade <span class="arr">→</span></a>
+        </div>
+
+        <div class="map reveal delay-1" data-cursor="RADAR">
+          <div class="map-canvas">
+            <img loading="lazy" alt="Mapa da área de atendimento: Brasília, Goiás e Minas Gerais" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCvUk_GIjBGd3BBjTwrIkC9F4RKhAxrz9_XAxNpZvLGOb4AkvyLTSpgA_7yKt7CELOJcAMlDLXKeNHRjDN0Y7AjXTBgB-YON2_Hpm6UFeELoxPTyel7n2_iIxeFhhMy0Hoe84HGI8Em9RLmFUli1SO9vVmodqddOwrZrwP-hNr8A_v0AGcdPuZiUQzsxAMUWUE1ObnCuQmOP7Sw4F1n7lTK9p15nVDgtfW__2DW06eUow6UN4awOkK83mcz8RuGPjXz0-98yGD2rQ">
+
+            <div class="map-pin pin-go" id="pin-go" data-info="GOIÁS // ATENDIMENTO CONFORME AGENDA">
+              <span class="pin-chip">GO</span>
+              <span class="pin-dot-wrap"><span class="pin-ring"></span><span class="pin-dot"></span></span>
+            </div>
+
+            <div class="map-pin sede pin-df active" id="pin-df" data-info="BRASÍLIA - DF // SEDE &amp; HUB PRINCIPAL">
+              <span class="pin-chip">DF • SEDE</span>
+              <span class="pin-dot-wrap"><span class="pin-ring"></span><span class="pin-dot"></span></span>
+            </div>
+
+            <div class="map-pin pin-mg" id="pin-mg" data-info="MINAS GERAIS // ATENDIMENTO CONFORME AGENDA">
+              <span class="pin-chip">MG</span>
+              <span class="pin-dot-wrap"><span class="pin-ring"></span><span class="pin-dot"></span></span>
+            </div>
+          </div>
+
+          <div class="map-info-bar">
+            <span class="map-info-left">
+              <span class="pulse-dot"></span>
+              <span id="mapActiveLabel">BRASÍLIA - DF // SEDE &amp; HUB PRINCIPAL</span>
+            </span>
+            <span style="color:var(--text-muted)">DF • GO • MG</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section class="alt" id="avaliacoes">
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">Depoimentos</span>
+          <h2>O que dizem nossos <span class="primary">Clientes.</span></h2>
+        </div>
+        <div class="reviews">
+          <article class="review-card featured reveal">
+            <span class="review-quote" aria-hidden="true">”</span>
+            <div class="review-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+            <blockquote class="review-text">“Excelente experiência! Desde o primeiro contato até o pós-venda, a equipe demonstrou um profissionalismo impecável. A competência técnica é evidente, mas o diferencial está na atenção e no cuidado com o cliente. Se você procura um serviço executado com seriedade e maestria, pode confiar sem medo. Nota 10!”</blockquote>
+            <footer class="review-author">
+              <span class="review-avatar photo" role="img" aria-label="Foto do cliente" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuBM27HoDNrQ0XkHO8UeeXOm4FWZ-oGiog1vW-ETSDi98x7lrWjpFLvJKUoYRQAhuLRYBtdU1UJtlnzXsewzWfpRLvsfK3t-0kifuv_JAkXhkj7IOXnNydTtFsDqIBygEUsVOM50SucILjKQVMkekaNy4zSTqONs9cgzcvVT3Zww60i2aBJX_r11SQjBChfwxlMQ_VVXLG9BlCvjV4ZJ-In7LOK4t7o5m5UsIcJuRx4ONmS2GLLNtHe6cNB4ZcmxuiEBDv3YTuyJjgE');background-size:2318.8% 579.7%;background-position:2.24% 9.69%"></span>
+              <span>
+                <span class="review-name">Catapulta Digital João Pessoa</span><br>
+                <span class="review-meta">Avaliação de cliente · um mês atrás</span>
+              </span>
+            </footer>
+          </article>
+          <article class="review-card reveal">
+            <span class="review-quote" aria-hidden="true">”</span>
+            <div class="review-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+            <blockquote class="review-text">“Excelente serviço de perícia automotiva! A equipe é muito profissional, atenciosa e eficiente. Recomendo para quem busca uma avaliação confiável e de qualidade!”</blockquote>
+            <footer class="review-author">
+              <span class="review-avatar photo" role="img" aria-label="Foto do cliente" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvdX4M3g4u9AAn0Ijzbpy-BEsQBmidLETBm07oq3zG81MyfZ5qOlNh9R4gBOFMdWOXfL_JBU3qxbtBPNmxOv8anNPQTPNzd-v5AG_XTOhK7OBd9JG-njxCLR6NX3iPDJc-d3JlKqHtQWvHatr_j2lf29CG_xJlKeBOnnSEMnnnZ1B4I02DVfyhTJITN-tz4qUgFcTgo1P0Xu4yp53EGhNRU2OI48QINDQ5vF1TEK1Vwz6_0adKCsXJZvGyCxRkUo6sU9q2yC7U7bw');background-size:2271.5% 465.8%;background-position:1.92% 9.56%"></span>
+              <span>
+                <span class="review-name">Ketly Ohana</span><br>
+                <span class="review-meta">Avaliação de cliente · um mês atrás</span>
+              </span>
+            </footer>
+          </article>
+          <article class="review-card reveal">
+            <span class="review-quote" aria-hidden="true">”</span>
+            <div class="review-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+            <blockquote class="review-text">“O melhor de Brasília! Te atende muito bem, tira todas as suas dúvidas e é muito paciente. Antes de comprar qualquer carro ou moto sempre falo com ele. Recomendo para todos os meus amigos!”</blockquote>
+            <footer class="review-author">
+              <span class="review-avatar photo" role="img" aria-label="Foto do cliente" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuCa2kB2_jKMVG3QPD0nfyQntjuoHQg1jPav098JcJ7qGtHdxGXeM2W84xoTgPwU1NbaOIVpqTpYXnQuLR6Z766eqggoFyz3s9Bc3CfJEuL-7UE0fLmdk4StkX7d4vRZJ1Qjaf_gqenzbkR_sma0lUwW_fZPLfpwDmIMN-9hLDv3rQAyMe_LBbnrKZ-PEkkkHufEDbVrSrEokjxbeqSvft6eeKZM-SyWtRZ4A4z__kIuCLHaxqkXOSCP-IvA5pE5x412NQ2aIJ8P6sc');background-size:2140.5% 447.3%;background-position:2.06% 15.70%"></span>
+              <span>
+                <span class="review-name">Christian de Sousa Souto</span><br>
+                <span class="review-meta">Avaliação de cliente · um mês atrás</span>
+              </span>
+            </footer>
+          </article>
+          <article class="review-card reveal">
+            <span class="review-quote" aria-hidden="true">”</span>
+            <div class="review-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+            <blockquote class="review-text">“Através do Serviços prestados com excelência em detalhes, consegui resolver meu problemas jurídicos.”</blockquote>
+            <footer class="review-author">
+              <span class="review-avatar photo" role="img" aria-label="Foto do cliente" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuAxWVfDOShZ2Dfm1BqUYMODuZnLCVRe4o3E6E-baRzY1QEM3veJ2nlDS5m7-9nyqRjoE9WRR4IaSmyWk53UoCMMLMiaoT5ZpKwv9J7z98XILoNhgXfzNaUT_c7FiASzPzrsy5M76tfHQZnC3O5DcG8hxmbOHp3z8pqw76IDIfBvVaknQOi3mL1d1_Ys-884LvWNemyhjcvUTiSXe7fEfzP0j6kBSe0imduRhO2k51uXRwB4s1KdnL5BDJyCCUlaNkKYMg7RUTy4A7M');background-size:2244.0% 381.3%;background-position:2.17% 26.01%"></span>
+              <span>
+                <span class="review-name">Paulo Wesley</span><br>
+                <span class="review-meta">Avaliação de cliente · um mês atrás</span>
+              </span>
+            </footer>
+          </article>
+          <article class="review-card reveal">
+            <span class="review-quote" aria-hidden="true">”</span>
+            <div class="review-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+            <blockquote class="review-text">“Excelente!!! Ótimo atendimento e serviço de qualidade, super recomendo!”</blockquote>
+            <footer class="review-author">
+              <span class="review-avatar photo" role="img" aria-label="Foto do cliente" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuD36crpuIjVF9yRXS3Vsh_kn_8pd2QmpILyUw-LSBxsAYzEBSrd6OSf6y0YASXoYTeBdVP6laM1-UPU6a59Uw4sYOD7dDdFnEc7h5QrI1T-kMuGza5n7xrP7-eV-81euQXinMQxyPN0n-8zNKcf131dxgTucIAJDeUtu5h5diOFTu0uEQydqViiEAsnzaASVgRu3r2ilWenY3DXGMsfGmGUz_dsS1yW4ydmAncEHDOcgbyhj3x-RvUrnT5qxOTYDCUb6uz-SSN4fSs');background-size:1722.1% 390.6%;background-position:4.04% 14.35%"></span>
+              <span>
+                <span class="review-name">Kamila</span><br>
+                <span class="review-meta">Avaliação de cliente · 4 semanas atrás</span>
+              </span>
+            </footer>
+          </article>
+        </div>
+        <div class="center reveal" style="margin-top:3.5rem">
+          <a class="btn-wa magnetic" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20uma%20vistoria.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Pedir meu orçamento <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO -->
+    <section id="orcamento">
+      <div class="wrap quote-grid">
+        <div class="reveal">
+          <span class="eyebrow">Peça seu orçamento</span>
+          <h2>Conte o que você precisa. <span class="primary">A gente responde no WhatsApp.</span></h2>
+          <p class="muted" style="font-size:1.1rem">Escolha o serviço, informe o veículo e a cidade. Ao enviar, o WhatsApp abre com a mensagem já montada — é só apertar enviar por lá.</p>
+          <ul class="quote-points">
+            <li><span class="material-symbols-outlined">check_circle</span> Sem cadastro e sem compromisso</li>
+            <li><span class="material-symbols-outlined">schedule</span> Disponibilidade e prazo confirmados na conversa</li>
+            <li><span class="material-symbols-outlined">location_on</span> Brasília, Goiás e Minas Gerais</li>
+          </ul>
+        </div>
+        <form class="quote-form reveal delay-1" id="quoteForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="qNome">Seu nome</label>
+              <input id="qNome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required>
+            </div>
+            <div class="field">
+              <label for="qCidade">Cidade onde está o veículo</label>
+              <input id="qCidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Brasília - DF" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="qServico">Qual serviço você procura?</label>
+            <select id="qServico" name="servico" required>
+              <option value="" disabled selected>Selecione um serviço</option>
+              <option>Vistoria Cautelar</option>
+              <option>Vistoria Mecânica</option>
+              <option>Perícia Personalizada</option>
+              <option>Análise de Quilometragem (KM)</option>
+              <option>Inspeção de Máquinas e Equipamentos</option>
+              <option>Classificação de Monta (Veículos e Maquinário)</option>
+              <option>Não sei qual preciso — quero orientação</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="qVeiculo">Veículo (modelo e ano)</label>
+              <input id="qVeiculo" name="veiculo" type="text" placeholder="Ex.: Corolla 2021" required>
+            </div>
+            <div class="field">
+              <label for="qUrgencia">Quando você precisa?</label>
+              <select id="qUrgencia" name="urgencia">
+                <option>Estou avaliando a compra</option>
+                <option>Preciso o quanto antes</option>
+                <option>É para documentação / seguro</option>
+                <option>Só quero informações por enquanto</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="qMensagem">Algo mais que devemos saber? (opcional)</label>
+            <textarea id="qMensagem" name="mensagem" placeholder="Ex.: o carro está numa loja, desconfio da quilometragem, preciso do laudo para o seguro..."></textarea>
+          </div>
+          <button class="btn-wa magnetic" type="submit" style="width:100%">
+            Enviar solicitação <span class="arr">→</span>
+          </button>
+          <p class="quote-note">Seus dados vão direto para a conversa no WhatsApp. Nada fica salvo no site.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap reveal">
+        <h2>Não compre no <span class="primary">escuro.</span></h2>
+        <p>Proteja seu patrimônio com uma vistoria técnica detalhada antes de assinar qualquer papel. Chame no WhatsApp e confirme a disponibilidade para a sua cidade.</p>
+        <a class="btn-wa magnetic" style="font-size:1rem;padding:1.35rem 2.6rem" target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20uma%20vistoria.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Solicitar vistoria agora <span class="arr">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <img loading="lazy" alt="Perícia Menezes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-nWGLsXQ8OMdX3CMaaGaG0Tw_L2qaVrpQy947iHuSd_zKM1S9efG_0bBxxqFTE_10tMpsVvjhxWkrF2ODdseQABpbCXwFNhSJG3ifuWyDCk4LX2-oZspjVUOS5aWhv10jUlgB1zZlqdlmxLQF2TmLFDpKiHRLQrS8MCVJtRwuRneAXBGJdit3xGVkCBR_pOL1jyS6Pl8HVgIvx0Mm0FrpneDZr1NiJ8uY_2vOBrqaO3F8EXsg9ZPOL20JaVrIwm5o4VYVzgJDr84">
+          <p>Perícia Menezes: Autoridade em perícia automotiva e vistorias cautelares. Tecnologia e precisão a serviço do seu investimento.</p>
+        </div>
+        <div>
+          <h5>NAVEGAÇÃO</h5>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#quem-somos">Quem Somos</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a target="_blank" rel="noreferrer" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20uma%20vistoria.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>REDES SOCIAIS</h5>
+          <ul>
+            <li><a target="_blank" rel="noreferrer" href="https://www.instagram.com/periciamenezesvistoriador/">Instagram</a></li>
+            <li><a target="_blank" rel="noreferrer" href="https://www.tiktok.com/@periciamenezes">TikTok</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>LEGAL</h5>
+          <ul>
+            <li>CNPJ: 23.976.584/0001-30</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">
+        <span>© 2026 Perícia Menezes. Feito por MB Design e Desenvolvimento.</span>
+        <span>Tudo posso naquele que me fortalece</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- WhatsApp Flutuante -->
+  <a class="float-wa magnetic" target="_blank" rel="noreferrer" aria-label="Falar com um vistoriador no WhatsApp" href="https://api.cqc.onpromedia.com.br/t/27A004F7?text=Ol%C3%A1%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20uma%20vistoria.%20Meu%20ve%C3%ADculo%20%C3%A9%20%5Bmodelo/ano%5D%20e%20est%C3%A1%20em%20%5Bcidade%5D.">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.134 1.585 5.931L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      var lenis = null;
+      var heroVideoStarted = false;
+
+      function safe(fn) {
+        try { fn(); } catch (err) { console.warn('Bloco de script falhou:', err); }
+      }
+
+      function startHeroShort() {
+        if (heroVideoStarted) return;
+        heroVideoStarted = true;
+        var video = document.getElementById('heroVideo');
+        if (!video) return;
+        if (reduceMotion) {
+          // Quem prefere menos movimento decide quando dar play.
+          video.removeAttribute('autoplay');
+          video.controls = true;
+          return;
+        }
+        video.muted = true;
+        video.currentTime = 0; // começa do gancho, não do meio
+        var attempt = video.play();
+        if (attempt && attempt.catch) {
+          attempt.catch(function () {
+            // Autoplay bloqueado (ex.: economia de dados): mostra controles.
+            video.controls = true;
+          });
+        }
+      }
+
+      // -1. Abertura de marca (~1,15s) -> cortina sobe e o vídeo entra
+      safe(function () {
+        var splash = document.getElementById('splashScreen');
+        if (!splash || reduceMotion) {
+          if (splash) splash.classList.add('hide');
+          startHeroShort();
+          return;
+        }
+        var dismissed = false;
+        function finishSplash() {
+          if (dismissed) return;
+          dismissed = true;
+          splash.classList.add('hide');
+          startHeroShort();
+          setTimeout(function () {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 800);
+        }
+        splash.addEventListener('click', finishSplash);
+
+        var pctEl = document.getElementById('splashPct');
+        var t0 = null;
+        function tick(ts) {
+          if (dismissed) return;
+          if (!t0) t0 = ts;
+          var k = Math.min((ts - t0) / 1000, 1);
+          var eased = 1 - Math.pow(1 - k, 3);
+          if (pctEl) pctEl.textContent = Math.round(eased * 100) + '%';
+          if (k < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+
+        setTimeout(finishSplash, 1250);
+      });
+
+      // Controle do vídeo local: som, clique p/ pausar e pausa fora da tela
+      safe(function () {
+        var btn = document.getElementById('heroSoundBtn');
+        var video = document.getElementById('heroVideo');
+        var icon = document.getElementById('heroSoundIcon');
+        var text = document.getElementById('heroSoundText');
+        if (!video) return;
+
+        var userPaused = false;
+        var miniDismissed = false;
+        var card = video.closest('.hero-reel-card');
+        var miniClose = document.getElementById('heroMiniClose');
+
+        function setMini(on) {
+          if (card) card.classList.toggle('mini', on);
+        }
+
+        if (miniClose) {
+          miniClose.addEventListener('click', function () {
+            miniDismissed = true;
+            userPaused = true;
+            video.pause();
+            video.muted = true;
+            setMini(false);
+            syncSoundUi();
+          });
+        }
+
+        function syncSoundUi() {
+          if (icon) icon.textContent = video.muted ? 'volume_off' : 'volume_up';
+          if (text) text.textContent = video.muted ? 'Ativar som' : 'Silenciar';
+          if (btn) btn.setAttribute('aria-pressed', String(!video.muted));
+        }
+
+        if (btn) {
+          btn.addEventListener('click', function () {
+            if (video.muted) {
+              // Reinicia do começo: quem ativou o som ouve o gancho inteiro,
+              // não entra no meio da frase.
+              video.muted = false;
+              video.currentTime = 0;
+              userPaused = false;
+              miniDismissed = false;
+              video.play();
+            } else {
+              video.muted = true;
+            }
+            syncSoundUi();
+          });
+        }
+
+        video.addEventListener('click', function () {
+          if (video.paused) {
+            userPaused = false;
+            video.play();
+          } else {
+            userPaused = true;
+            video.pause();
+          }
+        });
+
+        // Com o SOM ATIVADO, o vídeo não pausa ao rolar: ele vira um
+        // mini player flutuante e o Lucas continua falando enquanto a
+        // pessoa navega. Mudo, pausa fora da tela (economia) e retoma
+        // ao voltar pra hero — a menos que a pessoa tenha pausado.
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) {
+                if (!video.muted && !video.paused && !miniDismissed) {
+                  setMini(true);
+                } else if (!video.paused) {
+                  video.pause();
+                }
+              } else {
+                setMini(false);
+                if (!userPaused && heroVideoStarted && !reduceMotion && video.paused) {
+                  video.play();
+                }
+              }
+            });
+          }, { threshold: 0.25 });
+          // Observa o espaço original na hero, não o vídeo: quando o card
+          // vira mini player fixo, o vídeo volta a "estar na tela" e isso
+          // desligaria o mini na hora, em loop.
+          var wrap = video.closest('.hero-reel-wrap');
+          io.observe(wrap || video);
+        }
+
+        syncSoundUi();
+      });
+
+      // 0. Scroll Reveal + Contadores
+      safe(function () {
+        var revealEls = document.querySelectorAll('.reveal');
+
+        function showAll() {
+          revealEls.forEach(function (el) { el.classList.add('visible'); });
+        }
+
+        function runCounter(counter) {
+          if (counter.dataset.done) return;
+          counter.dataset.done = 'true';
+          var target = +counter.dataset.target;
+          var prefix = counter.dataset.prefix || '';
+          var suffix = counter.dataset.suffix || '';
+          if (reduceMotion) {
+            counter.textContent = prefix + target.toLocaleString('pt-BR') + suffix;
+            return;
+          }
+          var duration = 1600;
+          var start = performance.now();
+          function updateCount(now) {
+            var elapsed = Math.min((now - start) / duration, 1);
+            var ease = 1 - Math.pow(1 - elapsed, 3);
+            var val = Math.floor(ease * target);
+            counter.textContent = prefix + val.toLocaleString('pt-BR') + suffix;
+            if (elapsed < 1) requestAnimationFrame(updateCount);
+            else counter.textContent = prefix + target.toLocaleString('pt-BR') + suffix;
+          }
+          requestAnimationFrame(updateCount);
+        }
+
+        if (!('IntersectionObserver' in window) || reduceMotion) {
+          showAll();
+          document.querySelectorAll('.counter').forEach(runCounter);
+          return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              entry.target.querySelectorAll('.counter').forEach(runCounter);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+
+        revealEls.forEach(function (el) { observer.observe(el); });
+        setTimeout(showAll, 6000);
+      });
+
+      // 1. Lenis Smooth Scroll
+      safe(function () {
+        if (reduceMotion || typeof Lenis === 'undefined') return;
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+          smoothWheel: true
+        });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      });
+
+      // Âncoras
+      safe(function () {
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            var href = this.getAttribute('href');
+            if (!href || href === '#') return;
+            var target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            if (lenis) {
+              lenis.scrollTo(target, { offset: -70 });
+            } else {
+              var top = target.getBoundingClientRect().top + window.pageYOffset - 70;
+              window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
+          });
+        });
+      });
+
+      // 2. Menu Mobile
+      safe(function () {
+        var btn = document.getElementById('menuBtn');
+        var menu = document.getElementById('mobileMenu');
+        btn.addEventListener('click', function () {
+          var open = menu.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open);
+          btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+          btn.querySelector('span').textContent = open ? 'close' : 'menu';
+        });
+        menu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            menu.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Abrir menu');
+            btn.querySelector('span').textContent = 'menu';
+          });
+        });
+      });
+
+      // 3. Barra de Progresso & Header Shrink
+      safe(function () {
+        var progressBar = document.getElementById('scrollProgress');
+        var header = document.getElementById('mainHeader');
+        function onScroll() {
+          var scrollTop = window.scrollY;
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          progressBar.style.width = pct + '%';
+          header.classList.toggle('scrolled', scrollTop > 40);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      });
+
+      // 4. Cursor Customizado + Efeito Magnético
+      safe(function () {
+        if (!finePointer || reduceMotion) return;
+
+        var dot = document.getElementById('cursorDot');
+        var reticle = document.getElementById('cursorReticle');
+        var label = document.getElementById('cursorLabel');
+        if (!dot || !reticle) return;
+
+        var mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        var reticleX = mouseX, reticleY = mouseY;
+        var scale = 1, targetScale = 1, pressed = false, started = false;
+
+        function refreshScale() {
+          if (pressed) targetScale = 0.82;
+          else if (document.body.classList.contains('cursor-inspect')) targetScale = 2.3;
+          else if (document.body.classList.contains('cursor-hover')) targetScale = 1.55;
+          else targetScale = 1;
+        }
+
+        window.addEventListener('mousemove', function (e) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!started) {
+            started = true;
+            reticleX = mouseX;
+            reticleY = mouseY;
+            document.documentElement.classList.add('has-cursor');
+          }
+          document.body.classList.add('cursor-visible');
+          dot.style.transform = 'translate3d(' + mouseX + 'px,' + mouseY + 'px,0) translate(-50%,-50%)';
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', function () {
+          document.body.classList.remove('cursor-visible');
+        });
+        window.addEventListener('mousedown', function () { pressed = true; refreshScale(); });
+        window.addEventListener('mouseup', function () { pressed = false; refreshScale(); });
+
+        (function animateCursor() {
+          reticleX += (mouseX - reticleX) * 0.18;
+          reticleY += (mouseY - reticleY) * 0.18;
+          scale += (targetScale - scale) * 0.16;
+          reticle.style.transform =
+            'translate3d(' + reticleX + 'px,' + reticleY + 'px,0) translate(-50%,-50%) scale(' + scale.toFixed(3) + ')';
+          requestAnimationFrame(animateCursor);
+        })();
+
+        document.querySelectorAll('a, button').forEach(function (el) {
+          el.addEventListener('mouseenter', function () {
+            document.body.classList.add('cursor-hover');
+            refreshScale();
+          });
+          el.addEventListener('mouseleave', function () {
+            document.body.classList.remove('cursor-hover');
+            refreshScale();
+          });
+        });
+
+        document.querySelectorAll('[data-cursor]').forEach(function (el) {
+          el.addEventListener('mouseenter', function () {
+            if (label) label.textContent = el.getAttribute('data-cursor');
+            document.body.classList.add('cursor-inspect');
+            refreshScale();
+          });
+          el.addEventListener('mouseleave', function () {
+            document.body.classList.remove('cursor-inspect');
+            refreshScale();
+          });
+        });
+
+        document.querySelectorAll('.magnetic').forEach(function (el) {
+          el.addEventListener('mousemove', function (e) {
+            var rect = el.getBoundingClientRect();
+            var x = Math.max(-10, Math.min(10, (e.clientX - rect.left - rect.width / 2) * 0.18));
+            var y = Math.max(-8, Math.min(8, (e.clientY - rect.top - rect.height / 2) * 0.18));
+            el.classList.add('is-tracking');
+            el.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+          });
+          el.addEventListener('mouseleave', function () {
+            el.classList.remove('is-tracking');
+            el.style.transform = '';
+          });
+        });
+      });
+
+      // 5. Spotlight nos Bento Cards
+      safe(function () {
+        document.querySelectorAll('.card').forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+          });
+        });
+      });
+
+      // 6. Formulário de orçamento -> mensagem pronta no WhatsApp
+      safe(function () {
+        var form = document.getElementById('quoteForm');
+        if (!form) return;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nome = document.getElementById('qNome').value.trim();
+          var cidade = document.getElementById('qCidade').value.trim();
+          var servico = document.getElementById('qServico').value;
+          var veiculo = document.getElementById('qVeiculo').value.trim();
+          var urgencia = document.getElementById('qUrgencia').value;
+          var mensagem = document.getElementById('qMensagem').value.trim();
+
+          var linhas = [
+            'Olá! Meu nome é ' + nome + '.',
+            'Quero um orçamento de: ' + servico + '.',
+            'Veículo: ' + veiculo + '.',
+            'Cidade: ' + cidade + '.',
+            'Situação: ' + urgencia + '.'
+          ];
+          if (mensagem) linhas.push('Detalhes: ' + mensagem);
+
+          var url = 'https://api.cqc.onpromedia.com.br/t/27A004F7?text=' +
+            encodeURIComponent(linhas.join('\n'));
+          window.open(url, '_blank', 'noopener');
+        });
+      });
+
+      // 7. Interação dos Pins no Mapa (DF, GO, MG)
+      safe(function () {
+        var pins = document.querySelectorAll('.map-pin');
+        var infoLabel = document.getElementById('mapActiveLabel');
+        if (!pins.length || !infoLabel) return;
+
+        function selectPin(pinEl) {
+          pins.forEach(function (p) { p.classList.remove('active'); });
+          pinEl.classList.add('active');
+          var txt = pinEl.getAttribute('data-info');
+          if (txt) infoLabel.textContent = txt;
+        }
+
+        pins.forEach(function (pin) {
+          pin.addEventListener('mouseenter', function () { selectPin(pin); });
+          pin.addEventListener('click', function () { selectPin(pin); });
+        });
+
+        document.querySelectorAll('[data-pin-target]').forEach(function (row) {
+          var targetId = row.getAttribute('data-pin-target');
+          var targetPin = document.getElementById(targetId);
+          if (!targetPin) return;
+          row.addEventListener('mouseenter', function () { selectPin(targetPin); });
+          row.addEventListener('click', function () { selectPin(targetPin); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
