@@ -1721,8 +1721,8 @@
       header { height: 68px; }
       header.scrolled { height: 62px; }
       header .wrap { padding: 0 1rem; gap: 0.6rem; }
-      header img { height: 32px; max-width: 44vw; object-fit: contain; }
-      header .btn-wa.small { padding: 0.55rem 0.8rem; font-size: 0.66rem; white-space: nowrap; }
+      header img { height: 34px; max-width: 56vw; object-fit: contain; }
+      header .btn-wa.small { display: none; }
       .hero { min-height: auto; padding-top: 7rem; padding-bottom: 3.5rem; }
       .hero-layout { gap: 2.2rem; }
       .hero p { font-size: 1rem; margin-bottom: 1.8rem; }
@@ -1756,6 +1756,52 @@
       header img { max-width: 58vw; }
       .hero-reel-wrap { max-width: 270px; }
       .stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ===== Responsivo nível premium: fluido, toque e safe-area ===== */
+    :root { --pad-x: clamp(1.1rem, 5vw, 4rem); }
+    * { -webkit-tap-highlight-color: transparent; }
+    section { padding-left: var(--pad-x); padding-right: var(--pad-x); }
+    header .wrap { padding-left: max(var(--pad-x), env(safe-area-inset-left)); padding-right: max(var(--pad-x), env(safe-area-inset-right)); }
+    .float-wa { right: max(1.4rem, env(safe-area-inset-right)); bottom: max(1.4rem, env(safe-area-inset-bottom)); }
+    .btn-wa, .btn-ghost, .btn-link, nav.desk a, #mobileMenu a, .place { min-height: 44px; }
+    .btn-link { display: inline-flex; align-items: center; }
+    #menuBtn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    @media (min-width: 768px) { #menuBtn { display: none; } }
+    h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); }
+    h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); }
+    .hero { min-height: 100svh; }
+    @supports (height: 100dvh) { .hero { min-height: 100dvh; } }
+    @media (max-width: 767px) {
+      section { padding-top: clamp(3.5rem, 12vw, 4.5rem); padding-bottom: clamp(3.5rem, 12vw, 4.5rem); }
+      h1 { font-size: clamp(1.95rem, 9vw, 2.5rem); letter-spacing: -0.01em; }
+      h2 { font-size: clamp(1.7rem, 7.6vw, 2.15rem); }
+      p, .card p, .step p, .review-text { line-height: 1.65; }
+      .hero { min-height: auto; }
+      .hero-status { max-width: 100%; flex-wrap: wrap; }
+      .btn-wa, .btn-ghost { min-height: 54px; font-size: 0.92rem; }
+      .photo > img { aspect-ratio: 4 / 3; }
+      .map { height: clamp(300px, 88vw, 380px); }
+      .steps { text-align: left; }
+      .step { padding: 1.3rem 1.2rem; }
+      .quote-points li { line-height: 1.55; }
+      .foot { grid-template-columns: 1fr 1fr; }
+      .foot > *:first-child { grid-column: 1 / -1; }
+      footer img { max-width: 62vw; }
+      #mobileMenu a { display: flex; align-items: center; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+      .marquee-track { font-size: 0.68rem; gap: 2rem; }
+    }
+    @media (max-width: 380px) {
+      h1 { font-size: 1.82rem; }
+      .hero-status { font-size: 0.58rem; }
+      .stats { grid-template-columns: 1fr; gap: 1rem; }
+      .foot { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero-reel-wrap { max-width: 360px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .foot { grid-template-columns: 2fr 1fr 1fr; }
     }
   </style>
 </head>
