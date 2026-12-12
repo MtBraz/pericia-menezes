@@ -1882,7 +1882,42 @@
     .pin-chip { color: #FFFBEF; }
     .map-pin:hover .pin-chip, .map-pin.active .pin-chip, .map-pin.sede .pin-chip { color: #FF9A5C; }
     .step:hover .num { color: #0A1211; }
-  </style>
+  
+    /* ===== Menu desktop premium (2026-12-12) ===== */
+    header .wrap { gap: clamp(1rem, 2.5vw, 2.5rem); }
+    header .wrap > a { flex-shrink: 0; }
+    header img { height: 44px; width: auto; display: block; }
+    nav.desk {
+      align-items: center;
+      gap: clamp(1.1rem, 2vw, 2.1rem);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+    nav.desk a {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 2px;
+    }
+    nav.desk a::after { bottom: 4px; height: 2px; border-radius: 2px; }
+    header .btn-wa.small {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 0.8rem 1.5rem;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    #themeBtn { flex-shrink: 0; }
+    @media (min-width: 768px) and (max-width: 1180px) {
+      nav.desk { display: none; }
+      #menuBtn { display: inline-flex; }
+      header .wrap { padding: 0 1.5rem; }
+    }
+    @media (min-width: 1181px) {
+      header .wrap { padding: 0 clamp(1.5rem, 3.5vw, 4rem); }
+    }
+</style>
 </head>
 <body>
 
