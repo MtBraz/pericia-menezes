@@ -1863,6 +1863,25 @@
     html[data-theme="light"] .hero h1 { color: #FFFBEF; }
     html[data-theme="light"] .hero .eyebrow { color: #FF9A5C; }
     html[data-theme="light"] .hero-status { color: #FFC9A8; }
+
+    /* ===== Correção 2: zonas sempre escuras no tema claro =====
+       Header, splash, hero e rodapé são escuros nos dois temas;
+       nada neles pode usar --text-main/--text-muted do tema claro. */
+    header { border-bottom-color: rgba(255,251,239,0.12); }
+    nav.desk a { color: #B9B3A6; }
+    nav.desk a:hover, nav.desk a.active { color: #FFFBEF; }
+    .splash-sub { color: #B9B3A6; }
+    .hero .primary { color: #FF7121; }
+    .hero-reel-tag { color: #B9B3A6; }
+    .sound-toggle { color: #FF9A5C; }
+    .mini-close { color: #FFFBEF; border-color: rgba(255,251,239,0.25); }
+    footer { color: #B9B3A6; border-top-color: rgba(255,251,239,0.12); }
+    .foot h5 { color: #FF9A5C; }
+    .foot ul a:hover { color: #FF9A5C; }
+    .copy { border-top-color: rgba(255,251,239,0.12); }
+    .pin-chip { color: #FFFBEF; }
+    .map-pin:hover .pin-chip, .map-pin.active .pin-chip, .map-pin.sede .pin-chip { color: #FF9A5C; }
+    .step:hover .num { color: #0A1211; }
   </style>
 </head>
 <body>
@@ -2385,7 +2404,7 @@
         </div>
       </div>
       <div class="copy">
-        <span>© 2026 Perícia Menezes. Feito por MB Design e Desenvolvimento.</span>
+        <span>© 2026 Perícia Menezes. Feito por <a href="https://mtbraz.github.io/claude-workspace/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MB Design e Desenvolvimento</a>.</span>
         <span>Tudo posso naquele que me fortalece</span>
       </div>
     </div>
