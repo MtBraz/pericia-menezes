@@ -1915,7 +1915,13 @@
       header .wrap { padding: 0 1.5rem; }
     }
     @media (min-width: 1181px) {
-      header .wrap { padding: 0 clamp(1.5rem, 3.5vw, 4rem); }
+      header .wrap { padding: 0 clamp(1.5rem, 3.5vw, 4rem); width: 100%; box-sizing: border-box; }
+    }
+    /* Abaixo de 1360px o menu completo não cabe: hambúrguer, sem cortar nada */
+    @media (min-width: 768px) and (max-width: 1359px) {
+      nav.desk { display: none !important; }
+      #menuBtn { display: inline-flex !important; }
+      header .wrap { padding: 0 1.5rem; }
     }
 </style>
 </head>
