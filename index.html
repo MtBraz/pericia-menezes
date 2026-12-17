@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#0A1211">
   <meta name="description" content="Autoridade em perícia automotiva e vistorias cautelares. Laudo técnico especializado em Brasília, Goiás e Minas Gerais.">
   <meta name="robots" content="index, follow">
-  <!-- Sem canonical/og:url: o domínio oficial não consta neste arquivo.
-       Ao publicar, adicionar <link rel="canonical"> e og:url com a URL real. -->
+  <link rel="canonical" href="https://periciamenezes.com.br/">
+  <meta property="og:url" content="https://periciamenezes.com.br/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Perícia Menezes">
@@ -31,6 +31,7 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Perícia Menezes",
+    "url": "https://periciamenezes.com.br/",
     "description": "Autoridade em perícia automotiva e vistorias cautelares. Laudo técnico especializado em Brasília, Goiás e Minas Gerais.",
     "logo": "https://lh3.googleusercontent.com/aida-public/AB6AXuD-nWGLsXQ8OMdX3CMaaGaG0Tw_L2qaVrpQy947iHuSd_zKM1S9efG_0bBxxqFTE_10tMpsVvjhxWkrF2ODdseQABpbCXwFNhSJG3ifuWyDCk4LX2-oZspjVUOS5aWhv10jUlgB1zZlqdlmxLQF2TmLFDpKiHRLQrS8MCVJtRwuRneAXBGJdit3xGVkCBR_pOL1jyS6Pl8HVgIvx0Mm0FrpneDZr1NiJ8uY_2vOBrqaO3F8EXsg9ZPOL20JaVrIwm5o4VYVzgJDr84",
     "taxID": "23.976.584/0001-30",
@@ -150,9 +151,8 @@
     }
 
     .splash-logo {
-      height: 72px;
-      width: auto;
-      max-width: 78vw;
+      width: min(351px, 78vw);
+      height: auto;
       object-fit: contain;
       clip-path: inset(100% 0 0 0);
       animation: splash-logo-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
@@ -455,6 +455,7 @@
 
     header img {
       height: 40px;
+      width: auto;
       transition: transform 0.3s;
     }
 
@@ -1609,6 +1610,9 @@
 
     footer img {
       height: 48px;
+      width: auto;
+      max-width: 100%;
+      display: block;
       margin-bottom: 1.4rem;
     }
 
@@ -1793,7 +1797,7 @@
       .foot { gap: 2rem; }
       .copy { flex-direction: column; gap: 0.6rem; text-align: center; }
       .float-wa { width: 54px; height: 54px; right: 1rem; bottom: 1rem; }
-      .splash-logo { max-width: 72vw; }
+      .splash-logo { width: min(351px, 72vw); }
     }
     @media (max-width: 420px) {
       header .btn-wa.small { display: none; }
@@ -1831,7 +1835,7 @@
       .quote-points li { line-height: 1.55; }
       .foot { grid-template-columns: 1fr 1fr; }
       .foot > *:first-child { grid-column: 1 / -1; }
-      footer img { max-width: 62vw; }
+      footer img { width: min(234px, 62vw); height: auto; }
       #mobileMenu a { display: flex; align-items: center; padding-top: 0.9rem; padding-bottom: 0.9rem; }
       .marquee-track { font-size: 0.68rem; gap: 2rem; }
     }
