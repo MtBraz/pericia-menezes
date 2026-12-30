@@ -2016,6 +2016,23 @@
       overflow: hidden; white-space: nowrap; vertical-align: -0.12em; flex: none;
     }
     .card .icon { width: calc(1em + 1.3rem + 2px); height: calc(1em + 1.3rem + 2px); }
+
+    /* ===== Header fino ao rolar (2026-12-30) =====
+       Topo mantém o tamanho grande; rolou, vira barra fina:
+       logo menor, nav/botão compactos, menu e tema acessíveis. */
+    header { transition: height 0.3s ease, background 0.3s ease; }
+    header img { transition: height 0.3s ease; }
+    header .btn-wa.small { transition: padding 0.3s ease, font-size 0.3s ease; }
+    header.scrolled { height: 56px; }
+    header.scrolled img { height: 30px; }
+    header.scrolled nav.desk a { padding-top: 6px; padding-bottom: 6px; }
+    header.scrolled .btn-wa.small { padding: 0.5rem 0.95rem; font-size: 0.76rem; }
+    html { scroll-padding-top: 64px; }
+    @media (max-width: 767px) {
+      header.scrolled { height: 52px; }
+      header.scrolled img { height: 26px; max-width: 48vw; }
+      html { scroll-padding-top: 58px; }
+    }
   </style>
 </head>
 <body>
