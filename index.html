@@ -2017,10 +2017,20 @@
     }
     .card .icon { width: calc(1em + 1.3rem + 2px); height: calc(1em + 1.3rem + 2px); }
 
-    /* ===== Header fino ao rolar (2026-12-30) =====
-       Topo mantém o tamanho grande; rolou, vira barra fina:
-       logo menor, nav/botão compactos, menu e tema acessíveis. */
-    header { transition: height 0.3s ease, background 0.3s ease; }
+    /* ===== Header fino que some ao rolar (2026-12-30) =====
+       Topo mantém o tamanho grande; ao voltar rolando para cima,
+       reaparece como barra fina. Rolando para baixo, sai da tela
+       para não tampar o conteúdo. Menu aberto e foco no header
+       mantêm a barra visível (ver script no fim). */
+    header {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.3s ease, background 0.3s ease;
+      will-change: transform;
+    }
+    header.header-hidden {
+      transform: translateY(-110%);
+      pointer-events: none;
+    }
     header img { transition: height 0.3s ease; }
     header .btn-wa.small { transition: padding 0.3s ease, font-size 0.3s ease; }
     header.scrolled { height: 56px; }
@@ -2857,19 +2867,52 @@
         });
       });
 
-      // 3. Barra de Progresso & Header Shrink
+      // 3. Barra de Progresso & Header que some ao rolar
+      // Desceu de forma contínua: header sai da tela.
+      // Subiu um pouco, voltou ao topo, abriu o menu ou focou
+      // em algo do header: ele reaparece.
       safe(function () {
         var progressBar = document.getElementById('scrollProgress');
         var header = document.getElementById('mainHeader');
+        var mobileMenu = document.getElementById('mobileMenu');
         var ticking = false;
+        var lastY = Math.max(window.scrollY, 0);
+        var travel = 0;
+
+        function showHeader() {
+          header.classList.remove('header-hidden');
+          travel = 0;
+        }
+
         function onScroll() {
-          var scrollTop = window.scrollY;
+          var scrollTop = Math.max(window.scrollY, 0);
           var docHeight = document.documentElement.scrollHeight - window.innerHeight;
           var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          var delta = scrollTop - lastY;
+          lastY = scrollTop;
+
           progressBar.style.width = pct + '%';
           header.classList.toggle('scrolled', scrollTop > 40);
+
+          if (scrollTop <= 80 ||
+              (mobileMenu && mobileMenu.classList.contains('open')) ||
+              header.contains(document.activeElement)) {
+            showHeader();
+          } else if (delta !== 0) {
+            if ((delta > 0 && travel < 0) || (delta < 0 && travel > 0)) {
+              travel = 0;
+            }
+            travel += delta;
+            if (travel > 24 && scrollTop > 140) {
+              header.classList.add('header-hidden');
+            } else if (travel < -12) {
+              showHeader();
+            }
+          }
           ticking = false;
         }
+
+        header.addEventListener('focusin', showHeader);
         window.addEventListener('scroll', function () {
           if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
         }, { passive: true });
