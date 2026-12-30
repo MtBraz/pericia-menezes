@@ -3,6 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Consent Mode: negado por padrão antes do GTM; escolha salva atualiza antes das tags -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'denied',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    try {
+      var pmConsentSaved = JSON.parse(localStorage.getItem('pm-consent-v1') || 'null');
+      if (pmConsentSaved && pmConsentSaved.version === 1 &&
+          Date.now() - pmConsentSaved.updatedAt < 365 * 24 * 60 * 60 * 1000) {
+        gtag('consent', 'update', {
+          'ad_storage': pmConsentSaved.marketing ? 'granted' : 'denied',
+          'ad_user_data': pmConsentSaved.marketing ? 'granted' : 'denied',
+          'ad_personalization': pmConsentSaved.marketing ? 'granted' : 'denied',
+          'analytics_storage': pmConsentSaved.analytics ? 'granted' : 'denied',
+          'functionality_storage': 'denied',
+          'personalization_storage': 'denied'
+        });
+      }
+    } catch (e) {}
+  </script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -2043,6 +2072,102 @@
       header.scrolled img { height: 26px; max-width: 48vw; }
       html { scroll-padding-top: 58px; }
     }
+
+    /* ===== Privacidade e consentimento (2026-12-30) ===== */
+    .foot .consent-link {
+      appearance: none; border: 0; background: none; padding: 0;
+      color: inherit; font: inherit; cursor: pointer; text-align: left;
+      display: inline-flex; align-items: center; min-height: 44px;
+    }
+    .foot .consent-link:hover { color: #FF9A5C; }
+    .quote-note a { color: inherit; text-underline-offset: 3px; }
+    .consent-banner {
+      position: fixed; z-index: 20000;
+      left: max(1rem, env(safe-area-inset-left));
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      max-width: 620px; margin-inline: auto;
+      background: #0E1716; color: #FFFBEF;
+      border: 1px solid rgba(255, 154, 92, 0.42);
+      border-radius: 20px; padding: 1.25rem;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58);
+      opacity: 0; transform: translateY(18px); pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .consent-banner.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+    .consent-banner[hidden] { display: none; }
+    .consent-kicker {
+      color: #FF9A5C; font-family: var(--font-mono); font-size: 0.68rem;
+      font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    .consent-banner h2:focus { outline: none; }
+    .consent-banner h2 {
+      font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15;
+      letter-spacing: -0.01em; text-transform: none; margin-bottom: 0.65rem;
+    }
+    .consent-banner p { color: #D8D2C4; font-size: 0.94rem; line-height: 1.55; }
+    .consent-banner a { color: #FF9A5C; text-underline-offset: 3px; }
+    .consent-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 1rem;
+    }
+    .consent-btn {
+      min-height: 50px; border-radius: 999px; padding: 0.75rem 1rem;
+      font: 700 0.92rem/1.15 var(--font-sans); cursor: pointer;
+      border: 1px solid rgba(255, 251, 239, 0.34);
+      background: transparent; color: #FFFBEF;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .consent-btn:hover { border-color: #FF9A5C; background: rgba(255, 113, 33, 0.12); }
+    .consent-btn:active { transform: scale(0.98); }
+    .consent-btn.primary { background: #FF7121; border-color: #FF7121; color: #0A1211; }
+    .consent-btn.primary:hover { background: #FF9A5C; }
+    .consent-btn.wide { grid-column: 1 / -1; }
+    .consent-btn:focus-visible, .consent-switch input:focus-visible + span {
+      outline: 3px solid #FF9A5C; outline-offset: 3px;
+    }
+    .consent-prefs { margin-top: 1rem; border-top: 1px solid rgba(255,251,239,0.14); padding-top: 0.35rem; }
+    .consent-prefs[hidden] { display: none; }
+    .consent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.85rem 0; border-bottom: 1px solid rgba(255,251,239,0.1);
+    }
+    .consent-row strong { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .consent-row small { display: block; color: #B9B3A6; font-size: 0.82rem; line-height: 1.45; }
+    .consent-switch { position: relative; flex: none; width: 52px; height: 32px; }
+    .consent-switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .consent-switch span {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: rgba(255,251,239,0.18); transition: background 0.2s ease;
+      pointer-events: none;
+    }
+    .consent-switch span::after {
+      content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%;
+      left: 4px; top: 4px; background: #FFFBEF; transition: transform 0.2s ease;
+    }
+    .consent-switch input:checked + span { background: #FF7121; }
+    .consent-switch input:checked + span::after { transform: translateX(20px); }
+    .consent-switch input:disabled { cursor: not-allowed; }
+    .consent-switch input:disabled + span { opacity: 0.55; }
+    body.consent-open .float-wa { bottom: calc(var(--consent-offset, 220px) + 1rem); }
+    @media (min-width: 900px) {
+      .consent-banner { left: 1.5rem; right: auto; margin-inline: 0; width: min(620px, calc(100vw - 3rem)); }
+    }
+    @media (max-width: 520px) {
+      .consent-banner {
+        left: 0; right: 0; bottom: 0; max-width: none;
+        border-radius: 22px 22px 0 0; border-inline: 0; border-bottom: 0;
+        padding: 1.15rem max(1.1rem, env(safe-area-inset-right))
+                 calc(1.1rem + env(safe-area-inset-bottom))
+                 max(1.1rem, env(safe-area-inset-left));
+        max-height: calc(100dvh - 1rem); overflow-y: auto;
+      }
+      .consent-actions { grid-template-columns: 1fr 1fr; }
+      .consent-btn { padding-inline: 0.65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .consent-banner, .consent-btn, .consent-switch span, .consent-switch span::after { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -2525,7 +2650,7 @@
           <button class="btn-wa magnetic" type="submit" style="width:100%">
             Enviar solicitação <span class="arr">→</span>
           </button>
-          <p class="quote-note">Seus dados vão direto para a conversa no WhatsApp. Nada fica salvo no site.</p>
+          <p class="quote-note">Seus dados vão direto para a conversa no WhatsApp. Nada fica salvo no site. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
         </form>
       </div>
     </section>
@@ -2571,6 +2696,8 @@
           <h2>LEGAL</h2>
           <ul>
             <li>CNPJ: 23.976.584/0001-30</li>
+            <li><a href="privacidade.html">Política de Privacidade</a></li>
+            <li><button class="consent-link" type="button" data-consent-open>Preferências de cookies</button></li>
           </ul>
         </div>
       </div>
@@ -2582,6 +2709,53 @@
   </footer>
 
 
+
+  <!-- Consentimento de cookies -->
+  <section class="consent-banner" id="consentBanner" aria-labelledby="consentTitle" aria-describedby="consentText" hidden>
+    <div class="consent-kicker">Privacidade</div>
+    <h2 id="consentTitle" tabindex="-1">Você escolhe o que pode medir</h2>
+    <p id="consentText">Usamos cookies necessários para o site funcionar. Com a sua permissão, também medimos visitas e campanhas para entender quais páginas geram contato. Você pode aceitar, recusar ou personalizar. Saiba mais na <a href="privacidade.html">Política de Privacidade</a>.</p>
+
+    <div class="consent-prefs" id="consentPrefs" hidden>
+      <div class="consent-row">
+        <div>
+          <strong>Necessários</strong>
+          <small>Segurança, funcionamento do site e registro da sua escolha. Sempre ativos.</small>
+        </div>
+        <label class="consent-switch" aria-label="Cookies necessários sempre ativos">
+          <input type="checkbox" checked disabled>
+          <span aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="consent-row">
+        <div>
+          <strong>Análise</strong>
+          <small>Ajuda a entender visitas, páginas acessadas, cliques e rolagem.</small>
+        </div>
+        <label class="consent-switch" aria-label="Permitir cookies de análise">
+          <input type="checkbox" id="consentAnalytics">
+          <span aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="consent-row">
+        <div>
+          <strong>Marketing</strong>
+          <small>Ajuda a medir anúncios e campanhas no Google, na Meta e em parceiros de mídia.</small>
+        </div>
+        <label class="consent-switch" aria-label="Permitir cookies de marketing">
+          <input type="checkbox" id="consentMarketing">
+          <span aria-hidden="true"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="consent-actions">
+      <button class="consent-btn" type="button" id="consentReject">Recusar</button>
+      <button class="consent-btn primary" type="button" id="consentAccept">Aceitar todos</button>
+      <button class="consent-btn wide" type="button" id="consentCustomize" aria-expanded="false" aria-controls="consentPrefs">Personalizar</button>
+      <button class="consent-btn primary wide" type="button" id="consentSave" hidden>Salvar minhas escolhas</button>
+    </div>
+  </section>
 
   <script>
     (function () {
@@ -3105,6 +3279,117 @@
       if (btn) btn.addEventListener('click', function () {
         apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var KEY = 'pm-consent-v1';
+      var VERSION = 1;
+      var MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+      var banner = document.getElementById('consentBanner');
+      var prefs = document.getElementById('consentPrefs');
+      var analytics = document.getElementById('consentAnalytics');
+      var marketing = document.getElementById('consentMarketing');
+      var customize = document.getElementById('consentCustomize');
+      var save = document.getElementById('consentSave');
+      if (!banner || !prefs || !analytics || !marketing || !customize || !save) return;
+
+      function readChoice() {
+        try {
+          var choice = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (choice && choice.version === VERSION &&
+              Date.now() - choice.updatedAt < MAX_AGE) return choice;
+        } catch (e) {}
+        return null;
+      }
+
+      function applyChoice(choice, announce) {
+        var state = {
+          'ad_storage': choice.marketing ? 'granted' : 'denied',
+          'ad_user_data': choice.marketing ? 'granted' : 'denied',
+          'ad_personalization': choice.marketing ? 'granted' : 'denied',
+          'analytics_storage': choice.analytics ? 'granted' : 'denied',
+          'functionality_storage': 'denied',
+          'personalization_storage': 'denied',
+          'security_storage': 'granted'
+        };
+        if (typeof window.gtag === 'function') window.gtag('consent', 'update', state);
+        if (announce) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'consent_update',
+            consent_analytics: !!choice.analytics,
+            consent_marketing: !!choice.marketing
+          });
+        }
+      }
+
+      function setOffset() {
+        if (!banner.classList.contains('is-visible')) return;
+        document.documentElement.style.setProperty(
+          '--consent-offset', Math.ceil(banner.getBoundingClientRect().height) + 'px');
+      }
+
+      function show(openPrefs, moveFocus) {
+        var choice = readChoice();
+        analytics.checked = !!(choice && choice.analytics);
+        marketing.checked = !!(choice && choice.marketing);
+        prefs.hidden = !openPrefs;
+        save.hidden = !openPrefs;
+        customize.hidden = !!openPrefs;
+        customize.setAttribute('aria-expanded', String(!!openPrefs));
+        banner.hidden = false;
+        requestAnimationFrame(function () {
+          banner.classList.add('is-visible');
+          document.body.classList.add('consent-open');
+          setOffset();
+          if (moveFocus) document.getElementById('consentTitle').focus({ preventScroll: true });
+        });
+      }
+
+      function hide() {
+        banner.classList.remove('is-visible');
+        document.body.classList.remove('consent-open');
+        window.setTimeout(function () { banner.hidden = true; }, 320);
+      }
+
+      function saveChoice(analyticsValue, marketingValue) {
+        var choice = {
+          version: VERSION,
+          analytics: !!analyticsValue,
+          marketing: !!marketingValue,
+          updatedAt: Date.now()
+        };
+        try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+        applyChoice(choice, true);
+        hide();
+      }
+
+      document.getElementById('consentAccept').addEventListener('click', function () {
+        saveChoice(true, true);
+      });
+      document.getElementById('consentReject').addEventListener('click', function () {
+        saveChoice(false, false);
+      });
+      customize.addEventListener('click', function () { show(true, false); });
+      save.addEventListener('click', function () {
+        saveChoice(analytics.checked, marketing.checked);
+      });
+      document.querySelectorAll('[data-consent-open]').forEach(function (button) {
+        button.addEventListener('click', function () { show(true, true); });
+      });
+      window.addEventListener('resize', setOffset, { passive: true });
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('consent') === '1') {
+        show(true, true);
+        params.delete('consent');
+        var clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+        window.history.replaceState(null, '', clean);
+      } else if (!readChoice()) {
+        show(false, false);
+      }
     })();
   </script>
 </body>

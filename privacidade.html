@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Política de Privacidade | Perícia Menezes</title>
+  <meta name="description" content="Como a Perícia Menezes trata dados pessoais no site, no formulário de orçamento, no WhatsApp e nas ferramentas de medição.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://periciamenezes.com.br/privacidade.html">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0A1211">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#0A1211;--surface:#0E1716;--card:#12201E;--cream:#FFFBEF;--muted:#C9C2B2;--orange:#FF7121;--orange-light:#FF9A5C;--border:rgba(255,251,239,.13);--pad-x:clamp(1.1rem,5vw,4rem)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px;color-scheme:dark}
+    body{margin:0;background:var(--ink);color:var(--cream);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--orange-light);text-underline-offset:3px}a:focus-visible,.button:focus-visible{outline:3px solid var(--orange-light);outline-offset:3px}
+    .skip-link{position:fixed;left:1rem;top:-100px;z-index:100;background:var(--orange);color:var(--ink);font-weight:800;padding:.8rem 1.1rem;border-radius:999px;text-decoration:none}.skip-link:focus{top:1rem}
+    header{position:sticky;top:0;z-index:50;background:rgba(10,18,17,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .header-inner{max-width:1180px;margin:0 auto;min-height:76px;padding:.8rem var(--pad-x);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    header img{display:block;width:min(234px,56vw);height:auto}
+    .back{flex:none;display:inline-flex;align-items:center;min-height:44px;color:var(--cream);font-weight:700;text-decoration:none;border:1px solid rgba(255,251,239,.28);border-radius:999px;padding:.65rem 1rem}
+    .back:hover{border-color:var(--orange);color:var(--orange-light)}
+    main{max-width:1180px;margin:0 auto;padding:0 var(--pad-x) 5rem}
+    .hero{padding:clamp(3.5rem,9vw,7rem) 0 3rem;max-width:900px}
+    .kicker{color:var(--orange-light);font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 1rem}
+    h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.12}
+    h1{font-size:clamp(2.45rem,7vw,5rem);letter-spacing:-.035em;margin:0 0 1.25rem}h1 span{color:var(--orange)}
+    .lead{color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem);max-width:760px;margin:0}
+    .updated{display:inline-flex;margin-top:1.6rem;padding:.55rem .85rem;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:.88rem}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0 3.5rem}
+    .summary article{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.35rem}
+    .summary strong{display:block;font-family:Sora,sans-serif;font-size:1.08rem;margin-bottom:.45rem}
+    .summary p{color:var(--muted);margin:0;font-size:.95rem}
+    .layout{display:grid;grid-template-columns:260px minmax(0,760px);gap:clamp(2rem,6vw,5rem);align-items:start}.layout>*{min-width:0}
+    nav.toc{position:sticky;top:104px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.2rem}
+    nav.toc strong{display:block;color:var(--orange-light);font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.8rem}
+    nav.toc a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(255,251,239,.08);font-size:.94rem;line-height:1.35}
+    nav.toc a:last-child{border-bottom:0}nav.toc a:hover{color:var(--cream)}
+    section{padding:0 0 2.6rem;margin-bottom:2.6rem;border-bottom:1px solid var(--border)}section:last-child{border-bottom:0}
+    h2{font-size:clamp(1.65rem,4vw,2.35rem);letter-spacing:-.025em;margin:0 0 1rem}
+    p,li{color:var(--muted)}p{margin:0 0 1rem}ul{margin:.5rem 0 1.2rem;padding-left:1.25rem}li{margin:.45rem 0}strong{color:var(--cream)}
+    .callout{background:rgba(255,113,33,.1);border:1px solid rgba(255,154,92,.38);border-radius:18px;padding:1.2rem 1.3rem;margin:1.4rem 0}.callout p:last-child{margin-bottom:0}
+    .table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:18px;margin:1.3rem 0}
+    table{width:100%;border-collapse:collapse;min-width:640px;background:var(--surface)}
+    th,td{padding:1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+    th{color:var(--cream);font-family:Sora,sans-serif;font-size:.92rem}td{color:var(--muted);font-size:.94rem}tr:last-child td{border-bottom:0}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--orange);color:var(--ink);border-radius:999px;padding:.85rem 1.35rem;font-weight:800;text-decoration:none}.button:hover{background:var(--orange-light)}
+    footer{border-top:1px solid var(--border);background:#070D0C;padding:2.5rem var(--pad-x) calc(2.5rem + env(safe-area-inset-bottom));color:var(--muted)}
+    .footer-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.9rem}
+    @media(max-width:860px){.summary{grid-template-columns:minmax(0,1fr)}.layout{grid-template-columns:minmax(0,1fr)}nav.toc{position:static}nav.toc a{min-height:48px}}
+    @media(max-width:520px){.header-inner{min-height:68px}header img{width:min(190px,52vw)}.back{padding-inline:.8rem;font-size:.9rem}.hero{padding-top:3rem}table{min-width:560px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" aria-label="Voltar para a página inicial da Perícia Menezes">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-nWGLsXQ8OMdX3CMaaGaG0Tw_L2qaVrpQy947iHuSd_zKM1S9efG_0bBxxqFTE_10tMpsVvjhxWkrF2ODdseQABpbCXwFNhSJG3ifuWyDCk4LX2-oZspjVUOS5aWhv10jUlgB1zZlqdlmxLQF2TmLFDpKiHRLQrS8MCVJtRwuRneAXBGJdit3xGVkCBR_pOL1jyS6Pl8HVgIvx0Mm0FrpneDZr1NiJ8uY_2vOBrqaO3F8EXsg9ZPOL20JaVrIwm5o4VYVzgJDr84" alt="Perícia Menezes" width="512" height="105">
+      </a>
+      <a class="back" href="index.html">Voltar ao site</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="hero">
+      <p class="kicker">Legal · Privacidade</p>
+      <h1>Política de <span>Privacidade</span></h1>
+      <p class="lead">Aqui explicamos, sem letra miúda escondida, quais dados o site usa, para que eles servem, com quem podem ser compartilhados e como você controla os cookies.</p>
+      <span class="updated">Última atualização: 30 de dezembro de 2026</span>
+    </div>
+
+    <div class="summary">
+      <article><strong>Formulário direto</strong><p>Os dados preenchidos viram uma mensagem no WhatsApp. O site não salva o formulário em banco de dados.</p></article>
+      <article><strong>Você escolhe</strong><p>Cookies de análise e marketing começam negados e só são liberados conforme a sua escolha no banner.</p></article>
+      <article><strong>Sem venda de dados</strong><p>Não vendemos seus dados pessoais. Compartilhamos apenas com serviços necessários ao atendimento e à medição autorizada.</p></article>
+    </div>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Nesta página">
+        <strong>Nesta página</strong>
+        <a href="#responsavel">Quem é responsável</a>
+        <a href="#formulario">Formulário e WhatsApp</a>
+        <a href="#navegacao">Navegação e cookies</a>
+        <a href="#terceiros">Serviços de terceiros</a>
+        <a href="#finalidades">Finalidades e bases legais</a>
+        <a href="#retencao">Por quanto tempo</a>
+        <a href="#direitos">Seus direitos</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#contato">Contato e alterações</a>
+      </nav>
+
+      <div>
+        <section id="responsavel">
+          <h2>1. Quem é responsável pelos dados</h2>
+          <p>A <strong>Perícia Menezes</strong>, inscrita no CNPJ <strong>23.976.584/0001-30</strong>, é responsável pelo tratamento dos dados pessoais coletados neste site para atendimento, orçamento e prestação dos serviços de vistoria e perícia automotiva.</p>
+          <p>Para assuntos de privacidade, fale pelo WhatsApp <a href="https://wa.me/5561992625179?text=Ol%C3%A1%21%20Quero%20falar%20sobre%20privacidade%20e%20meus%20dados." target="_blank" rel="noopener noreferrer">(61) 99262-5179</a>. Podemos pedir informações para confirmar sua identidade antes de atender a uma solicitação sobre dados pessoais.</p>
+        </section>
+
+        <section id="formulario">
+          <h2>2. Formulário de orçamento e WhatsApp</h2>
+          <p>Ao preencher o formulário, você informa:</p>
+          <ul>
+            <li>nome;</li>
+            <li>cidade onde o veículo está;</li>
+            <li>serviço procurado;</li>
+            <li>modelo e ano do veículo;</li>
+            <li>urgência ou situação da solicitação; e</li>
+            <li>mensagem opcional com detalhes do caso.</li>
+          </ul>
+          <p>Ao enviar, o site monta uma mensagem e abre uma conversa direta no WhatsApp da Perícia Menezes. <strong>O formulário não é salvo em banco de dados do site.</strong> A conversa passa a existir no WhatsApp e pode ser mantida pela empresa para responder, preparar orçamento, agendar e prestar o serviço.</p>
+          <div class="callout">
+            <p><strong>Evite enviar dados desnecessários.</strong> Não mande senhas, dados bancários completos, documentos ou informações sensíveis pelo formulário. Se algum documento for necessário para o serviço, a equipe orientará o canal adequado durante o atendimento.</p>
+          </div>
+          <p>O WhatsApp é um serviço da Meta e possui regras próprias de privacidade e segurança. Ao continuar a conversa, o tratamento dentro da plataforma também segue os termos e a política do WhatsApp/Meta.</p>
+        </section>
+
+        <section id="navegacao">
+          <h2>3. Dados de navegação e cookies</h2>
+          <p>Como a maioria dos sites, podemos receber dados técnicos de navegação, como endereço IP, tipo de dispositivo e navegador, páginas acessadas, origem da visita, cliques, rolagem e interações com botões. Parte dessas informações depende dos cookies e das ferramentas de medição autorizadas por você.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Categoria</th><th>Para que serve</th><th>Sua escolha</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Necessários</strong></td><td>Funcionamento, segurança, tema visual e registro da sua preferência de cookies.</td><td>Sempre ativos, porque o site precisa deles para funcionar e lembrar sua escolha.</td></tr>
+                <tr><td><strong>Análise</strong></td><td>Entender visitas, páginas mais acessadas, cliques, rolagem e desempenho do site.</td><td>Só com a sua permissão.</td></tr>
+                <tr><td><strong>Marketing</strong></td><td>Medir anúncios e campanhas, entender quais divulgações geram contato e melhorar a comunicação.</td><td>Só com a sua permissão.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>O site usa o <strong>Google Tag Manager</strong> para organizar ferramentas de medição. O consentimento começa negado para análise e marketing. Quando você faz uma escolha no banner, enviamos essa preferência ao Google por meio do Consent Mode e guardamos a escolha no seu navegador por até 12 meses, para não perguntar a cada visita.</p>
+          <p>Você pode mudar de ideia quando quiser:</p>
+          <p><a class="button" href="index.html?consent=1">Alterar preferências de cookies</a></p>
+          <p>Também é possível apagar cookies e dados do site nas configurações do navegador. Nesse caso, o banner poderá aparecer novamente.</p>
+        </section>
+
+        <section id="terceiros">
+          <h2>4. Serviços de terceiros</h2>
+          <p>Para operar o site, atender pelo WhatsApp e medir resultados, podemos compartilhar dados limitados com os serviços abaixo. Cada empresa trata os dados conforme suas próprias políticas e contratos aplicáveis.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Serviço</th><th>Uso neste site</th></tr></thead>
+              <tbody>
+                <tr><td><strong>WhatsApp / Meta</strong></td><td>Receber a mensagem do formulário e conduzir o atendimento.</td></tr>
+                <tr><td><strong>Google Tag Manager</strong></td><td>Organizar e disparar ferramentas de medição conforme o consentimento.</td></tr>
+                <tr><td><strong>Google Analytics e Google Ads</strong></td><td>Análise de visitas e medição de campanhas, quando autorizados.</td></tr>
+                <tr><td><strong>Meta Pixel</strong></td><td>Medição de campanhas em serviços da Meta, quando o marketing é autorizado.</td></tr>
+                <tr><td><strong>Onpromedia</strong></td><td>Pixel de medição atualmente configurado no contêiner do Google Tag Manager pela equipe de marketing. Se essa ferramenta for removida ou substituída, esta política será atualizada.</td></tr>
+                <tr><td><strong>Google Fonts e imagens do Google</strong></td><td>Carregar fontes, logotipo e imagens exibidas nas páginas.</td></tr>
+                <tr><td><strong>Hospedagem e infraestrutura</strong></td><td>Publicar o site, entregar arquivos e manter registros técnicos de acesso e segurança.</td></tr>
+                <tr><td><strong>Instagram e TikTok</strong></td><td>Somente se você clicar nos links para essas redes sociais.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Alguns fornecedores podem processar dados fora do Brasil. Nesses casos, buscamos utilizar serviços reconhecidos e limitar o compartilhamento ao necessário para a finalidade informada.</p>
+          <p><strong>Não vendemos dados pessoais.</strong> Também não enviamos nome, cidade, veículo ou mensagem do formulário para ferramentas de análise ou marketing como parâmetros de medição.</p>
+        </section>
+
+        <section id="finalidades">
+          <h2>5. Finalidades e bases legais</h2>
+          <p>Tratamos dados pessoais para:</p>
+          <ul>
+            <li>responder solicitações e preparar orçamentos;</li>
+            <li>agendar e prestar serviços de vistoria e perícia;</li>
+            <li>manter histórico de atendimento e cumprir obrigações legais, fiscais e contratuais;</li>
+            <li>proteger o site contra abuso, fraude e falhas de segurança;</li>
+            <li>entender o desempenho do site, quando você autoriza cookies de análise; e</li>
+            <li>medir campanhas e anúncios, quando você autoriza cookies de marketing.</li>
+          </ul>
+          <p>Conforme o caso, as bases legais podem incluir procedimentos preliminares relacionados a contrato, execução de contrato, cumprimento de obrigação legal, legítimo interesse para segurança e melhoria do atendimento e <strong>consentimento</strong> para cookies não necessários. Você pode retirar o consentimento a qualquer momento, sem afetar a legalidade do tratamento realizado antes da retirada.</p>
+        </section>
+
+        <section id="retencao">
+          <h2>6. Por quanto tempo mantemos os dados</h2>
+          <ul>
+            <li><strong>Formulário:</strong> não fica salvo no site; a mensagem enviada permanece na conversa do WhatsApp pelo tempo necessário ao atendimento, à prestação do serviço e ao cumprimento de obrigações legais.</li>
+            <li><strong>Preferência de cookies:</strong> fica no seu navegador por até 12 meses ou até você alterá-la/apagá-la.</li>
+            <li><strong>Dados de análise e marketing:</strong> seguem os prazos configurados nas ferramentas utilizadas e as políticas dos respectivos fornecedores.</li>
+            <li><strong>Registros técnicos e de segurança:</strong> são mantidos pelo prazo necessário para operação, prevenção de abuso e cumprimento de obrigações aplicáveis.</li>
+          </ul>
+          <p>Quando os dados não forem mais necessários, eles devem ser eliminados ou anonimizados, salvo quando a lei exigir ou permitir a conservação.</p>
+        </section>
+
+        <section id="direitos">
+          <h2>7. Seus direitos</h2>
+          <p>Nos termos da Lei Geral de Proteção de Dados Pessoais (LGPD), você pode solicitar:</p>
+          <ul>
+            <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+            <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a lei;</li>
+            <li>informações sobre compartilhamento;</li>
+            <li>portabilidade, quando aplicável;</li>
+            <li>eliminação de dados tratados com consentimento, observadas as exceções legais;</li>
+            <li>revogação do consentimento; e</li>
+            <li>revisão de decisões tomadas unicamente com base em tratamento automatizado, quando aplicável.</li>
+          </ul>
+          <p>Para exercer esses direitos, fale pelo WhatsApp <a href="https://wa.me/5561992625179?text=Ol%C3%A1%21%20Quero%20exercer%20um%20direito%20sobre%20meus%20dados%20pessoais." target="_blank" rel="noopener noreferrer">(61) 99262-5179</a>. Também é possível apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+        </section>
+
+        <section id="seguranca">
+          <h2>8. Segurança e menores de idade</h2>
+          <p>Adotamos medidas técnicas e organizacionais proporcionais ao site, como conexão HTTPS, coleta mínima no formulário, links diretos para o WhatsApp, controle de acessos administrativos e consentimento negado por padrão para medição não necessária. Nenhum sistema é totalmente imune a incidentes; se ocorrer um incidente relevante, adotaremos as medidas de contenção e comunicação exigidas pela legislação.</p>
+          <p>O site e os serviços são voltados a pessoas com capacidade para contratar. Não coletamos intencionalmente dados de crianças. Se identificarmos coleta indevida, tomaremos medidas para eliminar os dados, observadas as obrigações legais.</p>
+        </section>
+
+        <section id="contato">
+          <h2>9. Contato e alterações desta política</h2>
+          <p>Dúvidas sobre esta política ou sobre seus dados podem ser enviadas pelo WhatsApp <a href="https://wa.me/5561992625179?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Pol%C3%ADtica%20de%20Privacidade." target="_blank" rel="noopener noreferrer">(61) 99262-5179</a>.</p>
+          <p>Podemos atualizar esta política quando mudarem o site, as ferramentas de medição, os fornecedores ou a legislação. A versão vigente será sempre a publicada nesta página, com a data de atualização indicada no início.</p>
+          <p><a class="button" href="index.html">Voltar para o site</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Perícia Menezes · CNPJ 23.976.584/0001-30</span>
+      <span><a href="index.html?consent=1">Preferências de cookies</a></span>
+    </div>
+  </footer>
+</body>
+</html>
